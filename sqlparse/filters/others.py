@@ -36,13 +36,6 @@ class StripCommentsFilter:
         while token:
             # skipping token remove if token is a SQL-Hint. issue262
             is_sql_hint = False
-            if token.ttype in sql_hints:
-                is_sql_hint = True
-            elif isinstance(token, sql.Comment):
-                comment_tokens = token.tokens
-                if len(comment_tokens) > 0:
-                    if comment_tokens[0].ttype in sql_hints:
-                        is_sql_hint = True
 
             if is_sql_hint:
                 # using current index as start index to search next token for
@@ -60,10 +53,6 @@ class StripCommentsFilter:
                 or prev_.is_whitespace or prev_.match(T.Punctuation, '(')
                 or next_.is_whitespace or next_.match(T.Punctuation, ')')
             ):
-                # Insert a whitespace to ensure the following SQL produces
-                # a valid SQL (see #425).
-                if prev_ is not None and not prev_.match(T.Punctuation, '('):
-                    tlist.tokens.insert(tidx, _get_insert_token(token))
                 tlist.tokens.remove(token)
             else:
                 tlist.tokens[tidx] = _get_insert_token(token)
