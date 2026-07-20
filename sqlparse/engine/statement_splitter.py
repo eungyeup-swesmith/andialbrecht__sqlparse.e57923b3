@@ -95,9 +95,6 @@ class StatementSplitter:
                 # Reset filter and prepare to process next statement
                 self._reset()
 
-            # Change current split level (increase, decrease or remain equal)
-            self.level += self._change_splitlevel(ttype, value)
-
             # Append the token to the current statement
             self.tokens.append(sql.Token(ttype, value))
 
