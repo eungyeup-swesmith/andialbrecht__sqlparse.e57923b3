@@ -156,13 +156,12 @@ def group_period(tlist):
         return True
 
     def post(tlist, pidx, tidx, nidx):
-        # next_ validation is being performed here. issue261
-        sqlcls = sql.SquareBrackets, sql.Function
-        ttypes = T.Name, T.String.Symbol, T.Wildcard, T.String.Single
-        next_ = tlist[nidx] if nidx is not None else None
-        valid_next = imt(next_, i=sqlcls, t=ttypes)
+        """Post-processing for period/arrow chain grouping.
 
-        return (pidx, nidx) if valid_next else (pidx, tidx)
+        Return the start and end token indices to group into an Identifier that
+        includes the left token, the period/arrow operator, and the right token.
+        """
+        return pidx, nidx
 
     _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
 
