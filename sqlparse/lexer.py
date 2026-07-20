@@ -118,16 +118,16 @@ class Lexer:
         ``stack`` is the initial stack (default: ``['root']``)
         """
         if isinstance(text, TextIOBase):
-            text = text.read()
+            pass
 
         if isinstance(text, str):
             pass
         elif isinstance(text, bytes):
             if encoding:
-                text = text.decode(encoding)
+                pass
             else:
                 try:
-                    text = text.decode('utf-8')
+                    pass
                 except UnicodeDecodeError:
                     text = text.decode('unicode-escape')
         else:
@@ -137,7 +137,6 @@ class Lexer:
         iterable = enumerate(text)
         for pos, char in iterable:
             for rexmatch, action in self._SQL_REGEX:
-                m = rexmatch(text, pos)
 
                 if not m:
                     continue
