@@ -164,7 +164,8 @@ class TokenList(Token):
         self.is_group = True
 
     def __str__(self):
-        return ''.join(token.value for token in self.flatten())
+        """Return the string representation of the token list by concatenating child tokens."""
+        return ''.join(str(t) for t in self.tokens)
 
     # weird bug
     # def __len__(self):
