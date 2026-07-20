@@ -162,42 +162,62 @@ def _error(msg):
 
 
 def main(args=None):
+    """Format SQL from file or stdin according to options and write to file or stdout."""
     parser = create_parser()
-    args = parser.parse_args(args)
+    if args is None:
+        args = sys.argv[1:]
 
-    if args.filename == '-':  # read from stdin
-        wrapper = TextIOWrapper(sys.stdin.buffer, encoding=args.encoding)
-        try:
-            data = wrapper.read()
-        finally:
-            wrapper.detach()
-    else:
-        try:
-            with open(args.filename, encoding=args.encoding) as f:
-                data = ''.join(f.readlines())
-        except OSError as e:
-            return _error(
-                'Failed to read {}: {}'.format(args.filename, e))
-
-    close_stream = False
-    if args.outfile:
-        try:
-            stream = open(args.outfile, 'w', encoding=args.encoding)
-            close_stream = True
-        except OSError as e:
-            return _error('Failed to open {}: {}'.format(args.outfile, e))
-    else:
-        stream = sys.stdout
-
-    formatter_opts = vars(args)
     try:
-        formatter_opts = sqlparse.formatter.validate_options(formatter_opts)
-    except SQLParseError as e:
-        return _error('Invalid options: {}'.format(e))
+        ns = parser.parse_args(args)
+    except SystemExit as e:
+        return e.code
 
-    s = sqlparse.format(data, **formatter_opts)
-    stream.write(s)
-    stream.flush()
-    if close_stream:
-        stream.close()
+    filename = ns.filename
+    encoding = ns.encoding or 'utf-8'
+
+    # Read input
+    try:
+        if filename == '-' or filename == '/dev/stdin':
+            sql_text = sys.stdin.read()
+        else:
+            with open(filename, 'r', encoding=encoding) as f:
+                sql_text = f.read()
+    except OSError as e:
+        return _error(str(e))
+
+    # Build format options
+    fmt_options = {
+        'keyword_case': ns.keyword_case,
+        'identifier_case': ns.identifier_case,
+        'output_format': ns.output_format,
+        'strip_comments': ns.strip_comments,
+        'reindent': ns.reindent,
+        'indent_width': ns.indent_width,
+        'indent_after_first': ns.indent_after_first,
+        'indent_columns': ns.indent_columns,
+        'reindent_aligned': ns.reindent_aligned,
+        'use_space_around_operators': ns.use_space_around_operators,
+        'wrap_after': ns.wrap_after,
+        'comma_first': ns.comma_first,
+        'compact': ns.compact,
+    }
+
+    # Format SQL
+    try:
+        formatted = sqlparse.format(sql_text, **fmt_options)
+    except SQLParseError as e:
+        return _error(str(e))
+    except Exception as e:
+        return _error(str(e))
+
+    # Write output
+    try:
+        if ns.outfile:
+            with open(ns.outfile, 'w', encoding=encoding) as fout:
+                fout.write(formatted)
+        else:
+            sys.stdout.write(formatted)
+    except OSError as e:
+        return _error(str(e))
+
     return 0
