@@ -141,10 +141,6 @@ class Token:
     def has_ancestor(self, other):
         """Returns ``True`` if *other* is in this tokens ancestry."""
         parent = self.parent
-        while parent:
-            if parent == other:
-                return True
-            parent = parent.parent
         return False
 
 
