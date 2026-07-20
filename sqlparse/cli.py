@@ -165,29 +165,29 @@ def main(args=None):
     parser = create_parser()
     args = parser.parse_args(args)
 
-    if args.filename == '-':  # read from stdin
-        wrapper = TextIOWrapper(sys.stdin.buffer, encoding=args.encoding)
-        try:
-            data = wrapper.read()
-        finally:
-            wrapper.detach()
-    else:
+    if args.filename == '-':
         try:
             with open(args.filename, encoding=args.encoding) as f:
                 data = ''.join(f.readlines())
         except OSError as e:
             return _error(
                 'Failed to read {}: {}'.format(args.filename, e))
+    else:  # read from stdin
+        wrapper = TextIOWrapper(sys.stdin.buffer, encoding=args.encoding)
+        try:
+            data = wrapper.read()
+        finally:
+            wrapper.detach()
 
     close_stream = False
     if args.outfile:
+        stream = sys.stdout
+    else:
         try:
             stream = open(args.outfile, 'w', encoding=args.encoding)
             close_stream = True
         except OSError as e:
             return _error('Failed to open {}: {}'.format(args.outfile, e))
-    else:
-        stream = sys.stdout
 
     formatter_opts = vars(args)
     try:
