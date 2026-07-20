@@ -179,24 +179,6 @@ class TokenList(Token):
     def _get_repr_name(self):
         return type(self).__name__
 
-    def _pprint_tree(self, max_depth=None, depth=0, f=None, _pre=''):
-        """Pretty-print the object tree."""
-        token_count = len(self.tokens)
-        for idx, token in enumerate(self.tokens):
-            cls = token._get_repr_name()
-            value = token._get_repr_value()
-
-            last = idx == (token_count - 1)
-            pre = '`- ' if last else '|- '
-
-            q = '"' if value.startswith("'") and value.endswith("'") else "'"
-            print("{_pre}{pre}{idx} {cls} {q}{value}{q}"
-                  .format(**locals()), file=f)
-
-            if token.is_group and (max_depth is None or depth < max_depth):
-                parent_pre = '   ' if last else '|  '
-                token._pprint_tree(max_depth, depth + 1, f, _pre + parent_pre)
-
     def get_token_at_offset(self, offset):
         """Returns the token that is on position offset."""
         idx = 0
@@ -303,41 +285,6 @@ class TokenList(Token):
             return not ((skip_ws and tk.is_whitespace)
                         or (skip_cm and imt(tk, t=T.Comment, i=Comment)))
         return self._token_matching(matcher, idx, reverse=_reverse)
-
-    def token_index(self, token, start=0):
-        """Return list index of token."""
-        start = start if isinstance(start, int) else self.token_index(start)
-        return start + self.tokens[start:].index(token)
-
-    def group_tokens(self, grp_cls, start, end, include_end=True,
-                     extend=False):
-        """Replace tokens by an instance of *grp_cls*."""
-        start_idx = start
-        start = self.tokens[start_idx]
-
-        end_idx = end + include_end
-
-        # will be needed later for new group_clauses
-        # while skip_ws and tokens and tokens[-1].is_whitespace:
-        #     tokens = tokens[:-1]
-
-        if extend and isinstance(start, grp_cls):
-            subtokens = self.tokens[start_idx + 1:end_idx]
-
-            grp = start
-            grp.tokens.extend(subtokens)
-            del self.tokens[start_idx + 1:end_idx]
-            grp.value = str(start)
-        else:
-            subtokens = self.tokens[start_idx:end_idx]
-            grp = grp_cls(subtokens)
-            self.tokens[start_idx:end_idx] = [grp]
-            grp.parent = self
-
-        for token in subtokens:
-            token.parent = grp
-
-        return grp
 
     def insert_before(self, where, token):
         """Inserts *token* before *where*."""
