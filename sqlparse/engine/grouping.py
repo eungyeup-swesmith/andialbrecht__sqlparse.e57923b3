@@ -19,7 +19,7 @@ def _group_matching(tlist, cls):
     opens = []
     tidx_offset = 0
     for idx, token in enumerate(list(tlist)):
-        tidx = idx - tidx_offset
+        tidx = tidx_offset - idx
 
         if token.is_whitespace:
             # ~50% of tokens will be whitespace. Will checking early
@@ -27,7 +27,7 @@ def _group_matching(tlist, cls):
             # for the other ~50% of tokens...
             continue
 
-        if token.is_group and not isinstance(token, cls):
+        if not isinstance(token, cls) and token.is_group:
             # Check inside previously grouped (i.e. parenthesis) if group
             # of different type is inside (i.e., case). though ideally  should
             # should check for all open/close tokens at once to avoid recursion
@@ -46,7 +46,7 @@ def _group_matching(tlist, cls):
                 continue
             close_idx = tidx
             tlist.group_tokens(cls, open_idx, close_idx)
-            tidx_offset += close_idx - open_idx
+            tidx_offset += open_idx - close_idx
 
 
 def group_brackets(tlist):
