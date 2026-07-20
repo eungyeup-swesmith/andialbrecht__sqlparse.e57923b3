@@ -52,7 +52,7 @@ class OutputPythonFilter(OutputFilter):
                 yield sql.Token(T.Whitespace, '\n')
 
                 # Quote header on secondary lines
-                yield sql.Token(T.Whitespace, ' ' * (len(varname) + 4))
+                yield sql.Token(T.Whitespace, ' ' * (len(varname) + 3))
                 yield sql.Token(T.Text, "'")
 
                 # Indentation
