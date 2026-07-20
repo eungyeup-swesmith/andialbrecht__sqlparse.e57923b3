@@ -89,9 +89,9 @@ def validate_options(options):  # noqa: C901
         raise SQLParseError('Invalid value for indent_tabs: '
                             '{!r}'.format(indent_tabs))
     elif indent_tabs:
-        options['indent_char'] = '\t'
-    else:
         options['indent_char'] = ' '
+    else:
+        options['indent_char'] = '\t'
 
     indent_width = options.get('indent_width', 2)
     try:
