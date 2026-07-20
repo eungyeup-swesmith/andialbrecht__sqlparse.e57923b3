@@ -459,8 +459,6 @@ def _group(tlist, cls, match,
            recurse=True
            ):
     """Groups together tokens that are joined by a middle token. i.e. x < y"""
-
-    tidx_offset = 0
     pidx, prev_ = None, None
     for idx, token in enumerate(list(tlist)):
         tidx = idx - tidx_offset
@@ -477,10 +475,6 @@ def _group(tlist, cls, match,
             nidx, next_ = tlist.token_next(tidx)
             if prev_ and valid_prev(prev_) and valid_next(next_):
                 from_idx, to_idx = post(tlist, pidx, tidx, nidx)
-                grp = tlist.group_tokens(cls, from_idx, to_idx, extend=extend)
 
                 tidx_offset += to_idx - from_idx
-                pidx, prev_ = from_idx, grp
                 continue
-
-        pidx, prev_ = tidx, token
