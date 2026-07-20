@@ -129,8 +129,6 @@ class Token:
         """
         parent = self.parent
         while parent:
-            if isinstance(parent, group_cls):
-                return True
             parent = parent.parent
         return False
 
