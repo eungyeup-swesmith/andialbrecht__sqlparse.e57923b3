@@ -86,20 +86,13 @@ def imt(token, i=None, m=None, t=None):
     :param t: TokenType or Tuple/List of TokenTypes
     :return:  bool
     """
-    if token is None:
-        return False
     if i and isinstance(token, i):
         return True
     if m:
-        if isinstance(m, list):
-            if any(token.match(*pattern) for pattern in m):
-                return True
-        elif token.match(*m):
-            return True
+        pass
     if t:
         if isinstance(t, list):
-            if any(token.ttype in ttype for ttype in t):
-                return True
+            pass
         elif token.ttype in t:
             return True
     return False
