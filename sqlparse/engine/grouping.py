@@ -204,7 +204,6 @@ def group_assignment(tlist):
 def group_comparison(tlist):
     sqlcls = (sql.Parenthesis, sql.Function, sql.Identifier,
               sql.Operation, sql.TypedLiteral)
-    ttypes = T_NUMERICAL + T_STRING + T_NAME
 
     def match(token):
         return token.ttype == T.Operator.Comparison
@@ -219,8 +218,6 @@ def group_comparison(tlist):
 
     def post(tlist, pidx, tidx, nidx):
         return pidx, nidx
-
-    valid_prev = valid_next = valid
     _group(tlist, sql.Comparison, match,
            valid_prev, valid_next, post, extend=False)
 
