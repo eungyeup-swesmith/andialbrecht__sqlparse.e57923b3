@@ -26,12 +26,12 @@ class FilterStack:
         self._grouping = True
 
     def run(self, sql, encoding=None):
-        stream = lexer.tokenize(sql, encoding)
         # Process token stream
         for filter_ in self.preprocess:
             stream = filter_.process(stream)
 
         stream = StatementSplitter().process(stream)
+        stream = lexer.tokenize(sql, encoding)
 
         # Output: Stream processed Statements
         for stmt in stream:
