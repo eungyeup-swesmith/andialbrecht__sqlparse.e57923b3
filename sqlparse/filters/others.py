@@ -87,13 +87,51 @@ class StripWhitespaceFilter:
 
     @staticmethod
     def _stripws_default(tlist):
-        last_was_ws = False
-        is_first_char = True
-        for token in tlist.tokens:
-            if token.is_whitespace:
-                token.value = '' if last_was_ws or is_first_char else ' '
-            last_was_ws = token.is_whitespace
-            is_first_char = False
+        """Remove redundant whitespace in token list, collapsing spaces and preserving newlines."""
+        tokens = tlist.tokens
+        new_tokens = []
+
+        def next_non_ws(index):
+            # Find the next non-whitespace token after index
+            for j in range(index + 1, len(tokens)):
+                if not tokens[j].is_whitespace:
+                    return tokens[j]
+            return None
+
+        for i, tok in enumerate(tokens):
+            if tok.is_whitespace:
+                # Collapse consecutive whitespace tokens
+                if new_tokens and new_tokens[-1].is_whitespace:
+                    continue
+
+                # Preserve newline tokens, but collapse multiple newlines into one
+                if tok.ttype is T.Whitespace.Newline:
+                    if new_tokens and new_tokens[-1].ttype is T.Whitespace.Newline:
+                        continue
+                    nxt = next_non_ws(i)
+                    if nxt is None:
+                        continue
+                    new_tokens.append(sql.Token(T.Whitespace.Newline, '\n'))
+                    continue
+
+                # Regular spaces: decide whether to insert a single space
+                nxt = next_non_ws(i)
+                prev_out = new_tokens[-1] if new_tokens else None
+                if nxt is None or prev_out is None:
+                    continue
+
+                # Do not insert a space before a comma, before a closing parenthesis,
+                # or after an opening parenthesis
+                if prev_out.match(T.Punctuation, '(') or nxt.match(T.Punctuation, ')') or nxt.match(T.Punctuation, ',') or prev_out.match(T.Punctuation, ','):
+                    continue
+
+                new_tokens.append(sql.Token(T.Whitespace, ' '))
+                continue
+            else:
+                new_tokens.append(tok)
+
+        tlist.tokens = new_tokens
+        return tlist
 
     def _stripws_identifierlist(self, tlist):
         # Removes newlines before commas, see issue140
