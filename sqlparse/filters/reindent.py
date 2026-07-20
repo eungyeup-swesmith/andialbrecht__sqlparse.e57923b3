@@ -76,10 +76,6 @@ class ReindentFilter:
                 del tlist.tokens[pidx]
                 tidx -= 1
 
-            if not (uprev.endswith('\n') or uprev.endswith('\r')):
-                tlist.insert_before(tidx, self.nl())
-                tidx += 1
-
             tidx, token = self._next_token(tlist, tidx)
 
     def _split_statements(self, tlist):
