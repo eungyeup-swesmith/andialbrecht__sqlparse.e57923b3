@@ -129,7 +129,3 @@ class AlignedIndentFilter:
         func_name = '_process_{cls}'.format(cls=type(tlist).__name__)
         func = getattr(self, func_name.lower(), self._process_default)
         func(tlist)
-
-    def process(self, stmt):
-        self._process(stmt)
-        return stmt
