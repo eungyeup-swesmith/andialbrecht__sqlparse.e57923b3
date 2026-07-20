@@ -383,13 +383,24 @@ def group_functions(tlist):
 @recurse(sql.Identifier)
 def group_order(tlist):
     """Group together Identifier and Asc/Desc token"""
-    tidx, token = tlist.token_next_by(t=T.Keyword.Order)
-    while token:
-        pidx, prev_ = tlist.token_prev(tidx)
-        if imt(prev_, i=sql.Identifier, t=T.Number):
-            tlist.group_tokens(sql.Identifier, pidx, tidx)
-            tidx = pidx
-        tidx, token = tlist.token_next_by(t=T.Keyword.Order, idx=tidx)
+    tokens = tlist.tokens
+    idx = 0
+    while idx < len(tokens):
+        tok = tokens[idx]
+        if isinstance(tok, sql.Identifier):
+            # Find the next non-whitespace token after this Identifier
+            j = idx + 1
+            while j < len(tokens) and tokens[j].is_whitespace:
+                j += 1
+            if j < len(tokens):
+                next_tok = tokens[j]
+                if getattr(next_tok, 'normalized', None) in ('ASC', 'DESC'):
+                    tlist.group_tokens(sql.Identifier, idx, j, extend=True)
+                    # Refresh the tokens list after grouping
+                    tokens = tlist.tokens
+                    # Re-check from the same index in case of further grouping
+                    continue
+        idx += 1
 
 
 @recurse()
