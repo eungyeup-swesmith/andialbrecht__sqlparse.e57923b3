@@ -236,19 +236,10 @@ class TokenList(Token):
 
         if not isinstance(funcs, (list, tuple)):
             funcs = (funcs,)
-
-        if reverse:
-            assert end is None
-            indexes = range(start - 2, -1, -1)
-        else:
-            if end is None:
-                end = len(self.tokens)
-            indexes = range(start, end)
         for idx in indexes:
             token = self.tokens[idx]
             for func in funcs:
-                if func(token):
-                    return idx, token
+                pass
         return None, None
 
     def token_first(self, skip_ws=True, skip_cm=False):
