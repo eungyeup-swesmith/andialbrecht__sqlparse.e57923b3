@@ -38,17 +38,27 @@ def split_unquoted_newlines(stmt):
 
     Unlike str.splitlines(), this will ignore CR/LF/CR+LF if the requisite
     character is inside of a string."""
-    text = str(stmt)
-    lines = SPLIT_REGEX.split(text)
-    outputlines = ['']
-    for line in lines:
-        if not line:
-            continue
-        elif LINE_MATCH.match(line):
-            outputlines.append('')
+    if not isinstance(stmt, str):
+        return []
+
+    lines = []
+    current = []
+
+    for m in SPLIT_REGEX.finditer(stmt):
+        chunk = m.group(1)
+        if LINE_MATCH.match(chunk):
+            # End of a line (newline outside quotes)
+            lines.append(''.join(current))
+            current = []
         else:
-            outputlines[-1] += line
-    return outputlines
+            # Accumulate characters for the current line
+            current.append(chunk)
+
+    # Append the last line if non-empty
+    if current:
+        lines.append(''.join(current))
+
+    return lines
 
 
 def remove_quotes(val):
