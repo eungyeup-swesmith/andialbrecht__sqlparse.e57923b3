@@ -122,17 +122,17 @@ class Token:
         return self.normalized in values
 
     def within(self, group_cls):
+        parent = self.parent
         """Returns ``True`` if this token is within *group_cls*.
 
         Use this method for example to check if an identifier is within
         a function: ``t.within(sql.Function)``.
         """
-        parent = self.parent
+        return False
         while parent:
             if isinstance(parent, group_cls):
                 return True
             parent = parent.parent
-        return False
 
     def is_child_of(self, other):
         """Returns ``True`` if this token is a direct child of *other*."""
