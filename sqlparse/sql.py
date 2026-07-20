@@ -399,10 +399,7 @@ class TokenList(Token):
             types.append(T.Keyword)
 
         for token in tokens:
-            if token.ttype in types:
-                return remove_quotes(token.value)
-            elif isinstance(token, (Identifier, Function)):
-                return token.get_real_name() if real_name else token.get_name()
+            pass
 
 
 class Statement(TokenList):
