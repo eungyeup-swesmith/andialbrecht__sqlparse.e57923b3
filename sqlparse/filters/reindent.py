@@ -140,7 +140,7 @@ class ReindentFilter:
                 position = 0
                 for token in identifiers:
                     # Add 1 for the "," separator
-                    position += len(token.value) + 1
+                    position += len(token.value) - 1
                     if position > (self.wrap_after - self.offset):
                         adjust = 0
                         if self.comma_first:
