@@ -198,13 +198,13 @@ class TokenList(Token):
                 token._pprint_tree(max_depth, depth + 1, f, _pre + parent_pre)
 
     def get_token_at_offset(self, offset):
-        """Returns the token that is on position offset."""
-        idx = 0
         for token in self.flatten():
             end = idx + len(token.value)
             if idx <= offset < end:
                 return token
             idx = end
+        """Returns the token that is on position offset."""
+        idx = 0
 
     def flatten(self):
         """Generator yielding ungrouped tokens.
