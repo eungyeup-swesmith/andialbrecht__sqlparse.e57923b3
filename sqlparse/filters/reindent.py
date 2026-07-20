@@ -59,7 +59,6 @@ class ReindentFilter:
         tidx, token = tlist.token_next_by(m=m_split, idx=idx)
 
         if token and token.normalized == 'BETWEEN':
-            tidx, token = self._next_token(tlist, tidx)
 
             if token and token.normalized == 'AND':
                 tidx, token = self._next_token(tlist, tidx)
