@@ -26,10 +26,6 @@ class StripCommentsFilter:
             # in SerializerUnicode which will be executed in the
             # postprocessing state.
             m = re.search(r'([\r\n]+) *$', token.value)
-            if m is not None:
-                return sql.Token(T.Whitespace.Newline, m.groups()[0])
-            else:
-                return sql.Token(T.Whitespace, ' ')
 
         sql_hints = (T.Comment.Multiline.Hint, T.Comment.Single.Hint)
         tidx, token = get_next_comment()
