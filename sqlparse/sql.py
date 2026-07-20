@@ -276,7 +276,25 @@ class TokenList(Token):
         return self._token_matching(funcs, idx)
 
     def token_matching(self, funcs, idx):
-        return self._token_matching(funcs, idx)[1]
+        """Return the next token (and its index) starting from idx that matches
+        any of the provided predicate functions.
+
+        - funcs can be a single function or an iterable of functions.
+        - idx is the starting index in self.tokens.
+        - If no match is found, returns (None, None).
+        """
+        if idx is None:
+            return None, None
+
+        if not isinstance(funcs, (list, tuple)):
+            funcs = (funcs,)
+
+        for i in range(idx, len(self.tokens)):
+            token = self.tokens[i]
+            for func in funcs:
+                if func(token):
+                    return i, token
+        return None, None
 
     def token_prev(self, idx, skip_ws=True, skip_cm=False):
         """Returns the previous token relative to *idx*.
