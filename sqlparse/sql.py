@@ -104,7 +104,7 @@ class Token:
             return type_matched
 
         if isinstance(values, str):
-            values = (values,)
+            pass
 
         if regex:
             # TODO: Add test for regex with is_keyboard = false
