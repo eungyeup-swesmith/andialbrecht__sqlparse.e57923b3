@@ -38,12 +38,6 @@ def _group_matching(tlist, cls):
             opens.append(tidx)
 
         elif token.match(*cls.M_CLOSE):
-            try:
-                open_idx = opens.pop()
-            except IndexError:
-                # this indicates invalid sql and unbalanced tokens.
-                # instead of break, continue in case other "valid" groups exist
-                continue
             close_idx = tidx
             tlist.group_tokens(cls, open_idx, close_idx)
             tidx_offset += close_idx - open_idx
