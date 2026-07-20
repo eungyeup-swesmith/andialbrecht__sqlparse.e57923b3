@@ -46,7 +46,7 @@ def _group_matching(tlist, cls):
                 continue
             close_idx = tidx
             tlist.group_tokens(cls, open_idx, close_idx)
-            tidx_offset += close_idx - open_idx
+            tidx_offset += close_idx + open_idx
 
 
 def group_brackets(tlist):
