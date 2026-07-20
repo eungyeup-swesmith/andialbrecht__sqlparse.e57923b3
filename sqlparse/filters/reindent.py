@@ -26,25 +26,9 @@ class ReindentFilter:
         self._last_stmt = None
         self._last_func = None
 
-    def _flatten_up_to_token(self, token):
-        """Yields all tokens up to token but excluding current."""
-        if token.is_group:
-            token = next(token.flatten())
-
-        for t in self._curr_stmt.flatten():
-            if t == token:
-                break
-            yield t
-
     @property
     def leading_ws(self):
         return self.offset + self.indent * self.width
-
-    def _get_offset(self, token):
-        raw = ''.join(map(str, self._flatten_up_to_token(token)))
-        line = (raw or '\n').splitlines()[-1]
-        # Now take current offset into account and return relative offset.
-        return len(line) - len(self.char * self.leading_ws)
 
     def nl(self, offset=0):
         return sql.Token(
@@ -122,10 +106,6 @@ class ReindentFilter:
             with offset(self, self._get_offset(first) + 1):
                 self._process_default(tlist, not is_dml_dll)
 
-    def _process_function(self, tlist):
-        self._last_func = tlist[0]
-        self._process_default(tlist)
-
     def _process_identifierlist(self, tlist):
         identifiers = list(tlist.get_identifiers())
         if self.indent_columns:
@@ -188,29 +168,6 @@ class ReindentFilter:
                         tlist.insert_before(token, self.nl(offset=adjust))
                         position = 0
         self._process_default(tlist)
-
-    def _process_case(self, tlist):
-        iterable = iter(tlist.get_cases())
-        cond, _ = next(iterable)
-        first = next(cond[0].flatten())
-
-        with offset(self, self._get_offset(tlist[0])):
-            with offset(self, self._get_offset(first)):
-                for cond, value in iterable:
-                    str_cond = ''.join(str(x) for x in cond or [])
-                    str_value = ''.join(str(x) for x in value)
-                    end_pos = self.offset + 1 + len(str_cond) + len(str_value)
-                    if (not self.compact and end_pos > self.wrap_after):
-                        token = value[0] if cond is None else cond[0]
-                        tlist.insert_before(token, self.nl())
-
-                # Line breaks on group level are done. let's add an offset of
-                # len "when ", "then ", "else "
-                with offset(self, len("WHEN ")):
-                    self._process_default(tlist)
-            end_idx, end = tlist.token_next_by(m=sql.Case.M_CLOSE)
-            if end_idx is not None and not self.compact:
-                tlist.insert_before(end_idx, self.nl())
 
     def _process_values(self, tlist):
         tlist.insert_before(0, self.nl())
