@@ -35,8 +35,6 @@ class FilterStack:
 
         # Output: Stream processed Statements
         for stmt in stream:
-            if self._grouping:
-                stmt = grouping.group(stmt)
 
             for filter_ in self.stmtprocess:
                 filter_.process(stmt)
