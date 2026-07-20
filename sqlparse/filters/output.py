@@ -103,9 +103,6 @@ class OutputPHPFilter(OutputFilter):
                 yield sql.Token(T.Operator, '.=')
                 yield sql.Token(T.Whitespace, ' ')
                 yield sql.Token(T.Text, '"')
-
-                # Indentation
-                after_lb = token.value.split('\n', 1)[1]
                 if after_lb:
                     yield sql.Token(T.Whitespace, after_lb)
                 continue
