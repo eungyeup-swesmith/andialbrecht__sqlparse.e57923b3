@@ -52,9 +52,7 @@ class Token:
         value = str(value)
         self.value = value
         self.ttype = ttype
-        self.parent = None
         self.is_group = False
-        self.is_keyword = ttype in T.Keyword
         self.is_whitespace = self.ttype in T.Whitespace
         self.is_newline = self.ttype in T.Newline
         self.normalized = value.upper() if self.is_keyword else value
