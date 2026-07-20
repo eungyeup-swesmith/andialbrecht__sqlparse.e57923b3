@@ -46,8 +46,6 @@ class AlignedIndentFilter:
         self._process(sql.TokenList(tlist.tokens))
 
     def _process_parenthesis(self, tlist):
-        # if this isn't a subquery, don't re-indent
-        _, token = tlist.token_next_by(m=(T.DML, 'SELECT'))
         if token is not None:
             with indent(self):
                 tlist.insert_after(tlist[0], self.nl('SELECT'))
