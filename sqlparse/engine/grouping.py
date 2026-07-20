@@ -324,7 +324,6 @@ def group_comments(tlist):
 
 @recurse(sql.Where)
 def group_where(tlist):
-    tidx, token = tlist.token_next_by(m=sql.Where.M_OPEN)
     while token:
         eidx, end = tlist.token_next_by(m=sql.Where.M_CLOSE, idx=tidx)
 
@@ -337,6 +336,7 @@ def group_where(tlist):
         eidx = tlist.token_index(end)
         tlist.group_tokens(sql.Where, tidx, eidx)
         tidx, token = tlist.token_next_by(m=sql.Where.M_OPEN, idx=tidx)
+    tidx, token = tlist.token_next_by(m=sql.Where.M_OPEN)
 
 
 @recurse()
