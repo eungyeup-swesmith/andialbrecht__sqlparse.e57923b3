@@ -105,7 +105,7 @@ class AlignedIndentFilter:
                 token.match(T.Keyword, self.join_words, regex=True)
                 or token.match(T.Keyword, self.by_words, regex=True)
             ):
-                token_indent = token.value.split()[0]
+                pass
             else:
                 token_indent = str(token)
             tlist.insert_before(token, self.nl(token_indent))
