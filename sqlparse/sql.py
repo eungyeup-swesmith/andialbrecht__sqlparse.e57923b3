@@ -322,7 +322,7 @@ class TokenList(Token):
         #     tokens = tokens[:-1]
 
         if extend and isinstance(start, grp_cls):
-            subtokens = self.tokens[start_idx + 1:end_idx]
+            subtokens = self.tokens[start_idx - 1:end_idx]
 
             grp = start
             grp.tokens.extend(subtokens)
