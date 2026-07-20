@@ -99,27 +99,44 @@ class Token:
         If *regex* is ``True`` (default is ``False``) the given values are
         treated as regular expressions.
         """
-        type_matched = self.ttype is ttype
-        if not type_matched or values is None:
-            return type_matched
-
-        if isinstance(values, str):
-            values = (values,)
-
-        if regex:
-            # TODO: Add test for regex with is_keyboard = false
-            flag = re.IGNORECASE if self.is_keyword else 0
-            values = (re.compile(v, flag) for v in values)
-
-            for pattern in values:
-                if pattern.search(self.normalized):
-                    return True
+        # First, verify the token type matches
+        if not imt(self, t=ttype):
             return False
 
-        if self.is_keyword:
-            values = (v.upper() for v in values)
+        # Normalize values to a list
+        if isinstance(values, (list, tuple)):
+            val_list = values
+        else:
+            val_list = [values]
 
-        return self.normalized in values
+        if regex:
+            # When using regex, apply IGNORECASE for keywords to satisfy
+            # case-insensitive keyword matching, otherwise exact on value.
+            flags = re.IGNORECASE if self.is_keyword else 0
+            for pat in val_list:
+                try:
+                    if re.search(str(pat), self.value, flags=flags) is not None:
+                        return True
+                except re.error:
+                    # If an invalid regex is provided, fall back to literal compare
+                    # (non-regex mode behavior for this pattern)
+                    if self.is_keyword:
+                        if self.normalized == str(pat).upper():
+                            return True
+                    else:
+                        if self.value == str(pat):
+                            return True
+            return False
+        else:
+            # Non-regex matching
+            for pat in val_list:
+                if self.is_keyword:
+                    if self.normalized == str(pat).upper():
+                        return True
+                else:
+                    if self.value == str(pat):
+                        return True
+            return False
 
     def within(self, group_cls):
         """Returns ``True`` if this token is within *group_cls*.
