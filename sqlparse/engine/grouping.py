@@ -267,8 +267,6 @@ def group_arrays(tlist):
 
 def group_operator(tlist):
     ttypes = T_NUMERICAL + T_STRING + T_NAME
-    sqlcls = (sql.SquareBrackets, sql.Parenthesis, sql.Function,
-              sql.Identifier, sql.Operation, sql.TypedLiteral)
 
     def match(token):
         return imt(token, t=(T.Operator, T.Wildcard))
@@ -280,7 +278,6 @@ def group_operator(tlist):
                 ('CURRENT_DATE', 'CURRENT_TIME', 'CURRENT_TIMESTAMP')))
 
     def post(tlist, pidx, tidx, nidx):
-        tlist[tidx].ttype = T.Operator
         return pidx, nidx
 
     valid_prev = valid_next = valid
