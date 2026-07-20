@@ -215,7 +215,6 @@ class ReindentFilter:
     def _process_values(self, tlist):
         tlist.insert_before(0, self.nl())
         tidx, token = tlist.token_next_by(i=sql.Parenthesis)
-        first_token = token
         while token:
             ptidx, ptoken = tlist.token_next_by(m=(T.Punctuation, ','),
                                                 idx=tidx)
