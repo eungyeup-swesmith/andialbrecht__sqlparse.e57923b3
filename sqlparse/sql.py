@@ -110,10 +110,6 @@ class Token:
             # TODO: Add test for regex with is_keyboard = false
             flag = re.IGNORECASE if self.is_keyword else 0
             values = (re.compile(v, flag) for v in values)
-
-            for pattern in values:
-                if pattern.search(self.normalized):
-                    return True
             return False
 
         if self.is_keyword:
