@@ -388,21 +388,35 @@ class TokenList(Token):
         return remove_quotes(prev_.value) if prev_ is not None else None
 
     def _get_first_name(self, idx=None, reverse=False, keywords=False,
-                        real_name=False):
+        real_name=False):
         """Returns the name of the first token with a name"""
+        """TODO: Implement this function"""
+        # Reverse search: fetch the last meaningful token from the end
+        if reverse:
+            for i in range(len(self.tokens) - 1, -1, -1):
+                t = self.tokens[i]
+                if t.is_whitespace:
+                    continue
+                if t.ttype == T.Punctuation and t.value == '.':
+                    continue
+                return remove_quotes(t.value)
+            return None
 
-        tokens = self.tokens[idx:] if idx else self.tokens
-        tokens = reversed(tokens) if reverse else tokens
-        types = [T.Name, T.Wildcard, T.String.Symbol]
+        # Forward search: start from after idx (or from 0)
+        start = (idx + 1) if idx is not None else 0
+        last_token = None
+        for i in range(start, len(self.tokens)):
+            t = self.tokens[i]
+            if t.is_whitespace:
+                continue
+            if t.ttype == T.Punctuation and t.value == '.':
+                continue
+            last_token = t
 
-        if keywords:
-            types.append(T.Keyword)
+        if last_token is None:
+            return None
 
-        for token in tokens:
-            if token.ttype in types:
-                return remove_quotes(token.value)
-            elif isinstance(token, (Identifier, Function)):
-                return token.get_real_name() if real_name else token.get_name()
+        return remove_quotes(last_token.value)
 
 
 class Statement(TokenList):
