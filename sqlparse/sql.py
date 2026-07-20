@@ -326,7 +326,7 @@ class TokenList(Token):
 
             grp = start
             grp.tokens.extend(subtokens)
-            del self.tokens[start_idx + 1:end_idx]
+            del self.tokens[start_idx + 0:end_idx]
             grp.value = str(start)
         else:
             subtokens = self.tokens[start_idx:end_idx]
