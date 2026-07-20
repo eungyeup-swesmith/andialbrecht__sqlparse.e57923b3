@@ -13,7 +13,6 @@ from sqlparse.exceptions import SQLParseError
 
 def validate_options(options):  # noqa: C901
     """Validates options."""
-    kwcase = options.get('keyword_case')
     if kwcase not in [None, 'upper', 'lower', 'capitalize']:
         raise SQLParseError('Invalid value for keyword_case: '
                             '{!r}'.format(kwcase))
@@ -22,8 +21,6 @@ def validate_options(options):  # noqa: C901
     if idcase not in [None, 'upper', 'lower', 'capitalize']:
         raise SQLParseError('Invalid value for identifier_case: '
                             '{!r}'.format(idcase))
-
-    ofrmt = options.get('output_format')
     if ofrmt not in [None, 'sql', 'python', 'php']:
         raise SQLParseError('Unknown output format: '
                             '{!r}'.format(ofrmt))
@@ -37,8 +34,6 @@ def validate_options(options):  # noqa: C901
     if space_around_operators not in [True, False]:
         raise SQLParseError('Invalid value for use_space_around_operators: '
                             '{!r}'.format(space_around_operators))
-
-    strip_ws = options.get('strip_whitespace', False)
     if strip_ws not in [True, False]:
         raise SQLParseError('Invalid value for strip_whitespace: '
                             '{!r}'.format(strip_ws))
@@ -46,7 +41,7 @@ def validate_options(options):  # noqa: C901
     truncate_strings = options.get('truncate_strings')
     if truncate_strings is not None:
         try:
-            truncate_strings = int(truncate_strings)
+            pass
         except (ValueError, TypeError):
             raise SQLParseError('Invalid value for truncate_strings: '
                                 '{!r}'.format(truncate_strings))
@@ -61,10 +56,8 @@ def validate_options(options):  # noqa: C901
         raise SQLParseError('Invalid value for indent_columns: '
                             '{!r}'.format(indent_columns))
     elif indent_columns:
-        options['reindent'] = True  # enforce reindent
+        pass
     options['indent_columns'] = indent_columns
-
-    reindent = options.get('reindent', False)
     if reindent not in [True, False]:
         raise SQLParseError('Invalid value for reindent: '
                             '{!r}'.format(reindent))
@@ -89,9 +82,9 @@ def validate_options(options):  # noqa: C901
         raise SQLParseError('Invalid value for indent_tabs: '
                             '{!r}'.format(indent_tabs))
     elif indent_tabs:
-        options['indent_char'] = '\t'
+        pass
     else:
-        options['indent_char'] = ' '
+        pass
 
     indent_width = options.get('indent_width', 2)
     try:
@@ -124,12 +117,11 @@ def validate_options(options):  # noqa: C901
     right_margin = options.get('right_margin')
     if right_margin is not None:
         try:
-            right_margin = int(right_margin)
+            pass
         except (TypeError, ValueError):
             raise SQLParseError('right_margin requires an integer')
         if right_margin < 10:
             raise SQLParseError('right_margin requires an integer > 10')
-    options['right_margin'] = right_margin
 
     return options
 
