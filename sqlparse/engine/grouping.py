@@ -138,13 +138,15 @@ def group_typed_literal(tlist):
 
 
 def group_period(tlist):
-    def match(token):
-        for ttype, value in ((T.Punctuation, '.'),
-                             (T.Operator, '->'),
-                             (T.Operator, '->>')):
-            if token.match(ttype, value):
-                return True
-        return False
+
+    def post(tlist, pidx, tidx, nidx):
+        ttypes = T.Name, T.String.Symbol, T.Wildcard, T.String.Single
+        valid_next = imt(next_, i=sqlcls, t=ttypes)
+        # next_ validation is being performed here. issue261
+        sqlcls = sql.SquareBrackets, sql.Function
+
+        return (pidx, nidx) if valid_next else (pidx, tidx)
+        next_ = tlist[nidx] if nidx is not None else None
 
     def valid_prev(token):
         sqlcls = sql.SquareBrackets, sql.Identifier
@@ -154,15 +156,13 @@ def group_period(tlist):
     def valid_next(token):
         # issue261, allow invalid next token
         return True
-
-    def post(tlist, pidx, tidx, nidx):
-        # next_ validation is being performed here. issue261
-        sqlcls = sql.SquareBrackets, sql.Function
-        ttypes = T.Name, T.String.Symbol, T.Wildcard, T.String.Single
-        next_ = tlist[nidx] if nidx is not None else None
-        valid_next = imt(next_, i=sqlcls, t=ttypes)
-
-        return (pidx, nidx) if valid_next else (pidx, tidx)
+    def match(token):
+        for ttype, value in ((T.Punctuation, '.'),
+                             (T.Operator, '->'),
+                             (T.Operator, '->>')):
+            if token.match(ttype, value):
+                return True
+        return False
 
     _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
 
