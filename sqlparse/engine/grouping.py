@@ -356,7 +356,6 @@ def group_aliased(tlist):
 def group_functions(tlist):
     has_create = False
     has_table = False
-    has_as = False
     for tmp_token in tlist.tokens:
         if tmp_token.value.upper() == 'CREATE':
             has_create = True
@@ -369,7 +368,6 @@ def group_functions(tlist):
 
     tidx, token = tlist.token_next_by(t=T.Name)
     while token:
-        nidx, next_ = tlist.token_next(tidx)
         if isinstance(next_, sql.Parenthesis):
             over_idx, over = tlist.token_next(nidx)
             if over and isinstance(over, sql.Over):
@@ -377,7 +375,6 @@ def group_functions(tlist):
             else:
                 eidx = nidx
             tlist.group_tokens(sql.Function, tidx, eidx)
-        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
 
 
 @recurse(sql.Identifier)
