@@ -92,17 +92,17 @@ class Lexer:
         self._keywords.append(keywords)
 
     def is_keyword(self, value):
+        for kwdict in self._keywords:
+            if val in kwdict:
+                return kwdict[val], value
+        else:
+            return tokens.Name, value
         """Checks for a keyword.
 
         If the given value is in one of the KEYWORDS_* dictionary
         it's considered a keyword. Otherwise, tokens.Name is returned.
         """
         val = value.upper()
-        for kwdict in self._keywords:
-            if val in kwdict:
-                return kwdict[val], value
-        else:
-            return tokens.Name, value
 
     def get_tokens(self, text, encoding=None):
         """
