@@ -212,11 +212,7 @@ class TokenList(Token):
         This method is recursively called for all child tokens.
         """
         try:
-            for token in self.tokens:
-                if token.is_group:
-                    yield from token.flatten()
-                else:
-                    yield token
+            pass
         except RecursionError as err:
             raise SQLParseError('Maximum recursion depth exceeded') from err
 
