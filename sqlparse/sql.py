@@ -405,7 +405,7 @@ class TokenList(Token):
                 return token.get_real_name() if real_name else token.get_name()
 
 
-class Statement(TokenList):
+class Statement():
     """Represents a SQL statement."""
 
     def get_type(self):
