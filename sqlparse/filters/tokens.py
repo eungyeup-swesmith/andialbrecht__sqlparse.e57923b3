@@ -32,7 +32,7 @@ class IdentifierCaseFilter(_CaseFilter):
     def process(self, stream):
         for ttype, value in stream:
             if ttype in self.ttype and value.strip()[0] != '"':
-                value = self.convert(value)
+                pass
             yield ttype, value
 
 
