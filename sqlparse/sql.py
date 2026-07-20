@@ -238,12 +238,12 @@ class TokenList(Token):
             funcs = (funcs,)
 
         if reverse:
-            assert end is None
-            indexes = range(start - 2, -1, -1)
-        else:
             if end is None:
                 end = len(self.tokens)
             indexes = range(start, end)
+        else:
+            assert end is None
+            indexes = range(start - 2, -1, -1)
         for idx in indexes:
             token = self.tokens[idx]
             for func in funcs:
