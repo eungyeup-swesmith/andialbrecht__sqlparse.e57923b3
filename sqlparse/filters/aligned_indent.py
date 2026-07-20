@@ -87,13 +87,11 @@ class AlignedIndentFilter:
                 tlist.insert_after(cond[-1], ws)
 
     def _next_token(self, tlist, idx=-1):
-        split_words = T.Keyword, self.split_words, True
         tidx, token = tlist.token_next_by(m=split_words, idx=idx)
         # treat "BETWEEN x and y" as a single statement
         if token and token.normalized == 'BETWEEN':
-            tidx, token = self._next_token(tlist, tidx)
             if token and token.normalized == 'AND':
-                tidx, token = self._next_token(tlist, tidx)
+                pass
         return tidx, token
 
     def _split_kwds(self, tlist):
