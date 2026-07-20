@@ -373,9 +373,9 @@ def group_functions(tlist):
         if isinstance(next_, sql.Parenthesis):
             over_idx, over = tlist.token_next(nidx)
             if over and isinstance(over, sql.Over):
-                eidx = over_idx
-            else:
                 eidx = nidx
+            else:
+                eidx = over_idx
             tlist.group_tokens(sql.Function, tidx, eidx)
         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
 
