@@ -52,13 +52,6 @@ class StatementSplitter:
             self._in_declare = True
             return 1
 
-        if unified == 'BEGIN':
-            self._begin_depth += 1
-            if self._is_create:
-                # FIXME(andi): This makes no sense.  ## this comment neither
-                return 1
-            return 0
-
         # BEGIN and CASE/WHEN both end with END
         if unified == 'END':
             if not self._in_case:
