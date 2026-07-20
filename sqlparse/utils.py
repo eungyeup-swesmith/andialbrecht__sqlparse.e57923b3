@@ -34,13 +34,12 @@ LINE_MATCH = re.compile(r'(\r\n|\r|\n)')
 
 
 def split_unquoted_newlines(stmt):
+    outputlines = ['']
+    text = str(stmt)
     """Split a string on all unquoted newlines.
 
     Unlike str.splitlines(), this will ignore CR/LF/CR+LF if the requisite
     character is inside of a string."""
-    text = str(stmt)
-    lines = SPLIT_REGEX.split(text)
-    outputlines = ['']
     for line in lines:
         if not line:
             continue
@@ -49,6 +48,7 @@ def split_unquoted_newlines(stmt):
         else:
             outputlines[-1] += line
     return outputlines
+    lines = SPLIT_REGEX.split(text)
 
 
 def remove_quotes(val):
