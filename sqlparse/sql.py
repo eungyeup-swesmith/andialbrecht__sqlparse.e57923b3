@@ -484,9 +484,19 @@ class IdentifierList(TokenList):
 
         Whitespaces and punctuations are not included in this generator.
         """
-        for token in self.tokens:
-            if not (token.is_whitespace or token.match(T.Punctuation, ',')):
-                yield token
+        def walk(node):
+            for t in getattr(node, 'tokens', []):
+                if isinstance(t, Identifier):
+                    yield t
+                elif isinstance(t, IdentifierList):
+                    yield from walk(t)
+                elif getattr(t, 'is_group', False):
+                    yield from walk(t)
+                else:
+                    # skip non-identifiers like whitespace or punctuation
+                    pass
+
+        yield from walk(self)
 
 
 class TypedLiteral(TokenList):
