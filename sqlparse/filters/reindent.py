@@ -67,19 +67,23 @@ class ReindentFilter:
         return tidx, token
 
     def _split_kwds(self, tlist):
+        """Split lines before clause/keyword tokens to improve readability.
+
+        This uses the same helper as _next_token to locate keywords that should
+        start on new lines (e.g., FROM, JOIN, GROUP BY, ORDER BY, WHERE-related
+        tokens, etc.). It removes any whitespace directly preceding the keyword and
+        inserts a newline before the keyword when appropriate.
+        """
         tidx, token = self._next_token(tlist)
         while token:
             pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
-            uprev = str(prev_)
-
             if prev_ and prev_.is_whitespace:
                 del tlist.tokens[pidx]
                 tidx -= 1
-
-            if not (uprev.endswith('\n') or uprev.endswith('\r')):
+            # only insert a newline if there is a previous token (i.e., not the first)
+            if prev_:
                 tlist.insert_before(tidx, self.nl())
                 tidx += 1
-
             tidx, token = self._next_token(tlist, tidx)
 
     def _split_statements(self, tlist):
