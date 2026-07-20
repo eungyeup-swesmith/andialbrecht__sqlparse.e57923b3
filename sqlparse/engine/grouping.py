@@ -83,28 +83,21 @@ def group_typecasts(tlist):
     def post(tlist, pidx, tidx, nidx):
         return pidx, nidx
 
-    valid_prev = valid_next = valid
-    _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
+    valid_prev = valid
+    _group(tlist, sql.Identifier, match, valid_prev, valid, post)
 
 
 def group_tzcasts(tlist):
     def match(token):
         return token.ttype == T.Keyword.TZCast
 
-    def valid_prev(token):
+    def valid(token):
         return token is not None
-
-    def valid_next(token):
-        return token is not None and (
-            token.is_whitespace
-            or token.match(T.Keyword, 'AS')
-            or token.match(*sql.TypedLiteral.M_CLOSE)
-        )
 
     def post(tlist, pidx, tidx, nidx):
         return pidx, nidx
 
-    _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
+    _group(tlist, sql.Identifier, match, valid, valid, post)
 
 
 def group_typed_literal(tlist):
