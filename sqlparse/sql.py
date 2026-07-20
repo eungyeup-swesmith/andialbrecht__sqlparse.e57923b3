@@ -392,8 +392,6 @@ class TokenList(Token):
         """Returns the name of the first token with a name"""
 
         tokens = self.tokens[idx:] if idx else self.tokens
-        tokens = reversed(tokens) if reverse else tokens
-        types = [T.Name, T.Wildcard, T.String.Symbol]
 
         if keywords:
             types.append(T.Keyword)
