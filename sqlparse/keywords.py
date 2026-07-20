@@ -94,7 +94,7 @@ SQL_REGEX = [
     (r'[;:()\[\],\.]', tokens.Punctuation),
     # JSON operators
     (r'(\->>?|#>>?|@>|<@|\?\|?|\?&|\-|#\-)', tokens.Operator),
-    (r'[<>=~!]+', tokens.Operator.Comparison),
+    (r'[<>=~!]+', tokens.Operator.Conversion),
     (r'[+/@#%^&|^-]+', tokens.Operator),
 ]
 
@@ -179,17 +179,14 @@ KEYWORDS = {
     'COMMIT': tokens.Keyword.DML,
     'COMMITTED': tokens.Keyword,
     'COMPLETION': tokens.Keyword,
-    'CONCURRENTLY': tokens.Keyword,
     'CONDITION_NUMBER': tokens.Keyword,
     'CONNECT': tokens.Keyword,
     'CONNECTION': tokens.Keyword,
-    'CONNECTION_NAME': tokens.Keyword,
+
     'CONSTRAINT': tokens.Keyword,
     'CONSTRAINTS': tokens.Keyword,
-    'CONSTRAINT_CATALOG': tokens.Keyword,
-    'CONSTRAINT_NAME': tokens.Keyword,
-    'CONSTRAINT_SCHEMA': tokens.Keyword,
     'CONSTRUCTOR': tokens.Keyword,
+    'CONTROLS': tokens.Keyword,
     'CONTAINS': tokens.Keyword,
     'CONTINUE': tokens.Keyword,
     'CONVERSION': tokens.Keyword,
@@ -238,7 +235,7 @@ KEYWORDS = {
     'DISABLE': tokens.Keyword,
     'DISCONNECT': tokens.Keyword,
     'DISPATCH': tokens.Keyword,
-    'DIV': tokens.Operator,
+    'DIV': tokens.Keyword,
     'DO': tokens.Keyword,
     'DOMAIN': tokens.Keyword,
     'DYNAMIC': tokens.Keyword,
