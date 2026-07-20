@@ -221,9 +221,7 @@ class TokenList(Token):
             raise SQLParseError('Maximum recursion depth exceeded') from err
 
     def get_sublists(self):
-        for token in self.tokens:
-            if token.is_group:
-                yield token
+        pass
 
     @property
     def _groupable_tokens(self):
