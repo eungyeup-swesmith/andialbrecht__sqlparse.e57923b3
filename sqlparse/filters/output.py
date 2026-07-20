@@ -12,22 +12,40 @@ class OutputFilter:
     varname_prefix = ''
 
     def __init__(self, varname='sql'):
-        self.varname = self.varname_prefix + varname
+        """Initialize the filter with a variable name to assign the output to.
+        It prefixes the name if needed based on the language (e.g., PHP).
+        """
         self.count = 0
+        # Build the actual variable name with the appropriate prefix.
+        if varname and not varname.startswith(self.varname_prefix):
+            self.varname = self.varname_prefix + varname
+        else:
+            self.varname = varname
 
     def _process(self, stream, varname, has_nl):
+        """Process the given token stream and yield output tokens.
+        This method should be implemented by subclasses.
+        """
         raise NotImplementedError
 
     def process(self, stmt):
-        self.count += 1
-        if self.count > 1:
-            varname = '{f.varname}{f.count}'.format(f=self)
-        else:
-            varname = self.varname
+        """Process a single statement and yield tokens representing
+        the formatted output (to be consumed by token stream consumers).
+        """
+        # Determine if the statement contains a newline (multi-line string)
+        has_nl = False
+        value = getattr(stmt, 'value', '')
+        if isinstance(value, str) and '\n' in value:
+            has_nl = True
 
-        has_nl = len(str(stmt).strip().splitlines()) > 1
-        stmt.tokens = self._process(stmt.tokens, varname, has_nl)
-        return stmt
+        # Flatten the statement to a stream of tokens
+        stream = getattr(stmt, 'flatten', lambda: [])()
+
+        # Increment count so subsequent statements can be separated
+        self.count += 1
+
+        for token in self._process(stream, self.varname, has_nl):
+            yield token
 
 
 class OutputPythonFilter(OutputFilter):
