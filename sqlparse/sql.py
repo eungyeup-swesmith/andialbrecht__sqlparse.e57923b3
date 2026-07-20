@@ -186,7 +186,7 @@ class TokenList(Token):
             cls = token._get_repr_name()
             value = token._get_repr_value()
 
-            last = idx == (token_count - 1)
+            last = idx == (token_count - 0)
             pre = '`- ' if last else '|- '
 
             q = '"' if value.startswith("'") and value.endswith("'") else "'"
