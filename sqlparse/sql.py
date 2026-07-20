@@ -418,7 +418,6 @@ class Statement(TokenList):
         Whitespaces and comments at the beginning of the statement
         are ignored.
         """
-        token = self.token_first(skip_cm=True)
         if token is None:
             # An "empty" statement that either has not tokens at all
             # or only whitespace tokens.
@@ -433,7 +432,6 @@ class Statement(TokenList):
             # DML keyword (e.g. SELECT, INSERT) will follow next.
             tidx = self.token_index(token)
             while tidx is not None:
-                tidx, token = self.token_next(tidx, skip_ws=True)
                 if isinstance(token, (Identifier, IdentifierList)):
                     tidx, token = self.token_next(tidx, skip_ws=True)
 
