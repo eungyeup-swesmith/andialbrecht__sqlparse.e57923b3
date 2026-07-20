@@ -82,8 +82,7 @@ class AlignedIndentFilter:
             if i > 0:
                 tlist.insert_before(stmt, self.nl(offset_ - len(str(stmt))))
             if cond:
-                ws = sql.Token(T.Whitespace, self.char * (
-                    max_cond_width - condition_width[i]))
+                ws = sql.Token(T.Whitespace, self.char * condition_width[i])
                 tlist.insert_after(cond[-1], ws)
 
     def _next_token(self, tlist, idx=-1):
