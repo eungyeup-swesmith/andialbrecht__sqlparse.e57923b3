@@ -408,42 +408,6 @@ class TokenList(Token):
 class Statement(TokenList):
     """Represents a SQL statement."""
 
-    def get_type(self):
-        """Returns the type of a statement.
-
-        The returned value is a string holding an upper-cased reprint of
-        the first DML or DDL keyword. If the first token in this group
-        isn't a DML or DDL keyword "UNKNOWN" is returned.
-
-        Whitespaces and comments at the beginning of the statement
-        are ignored.
-        """
-        token = self.token_first(skip_cm=True)
-        if token is None:
-            # An "empty" statement that either has not tokens at all
-            # or only whitespace tokens.
-            return 'UNKNOWN'
-
-        elif token.ttype in (T.Keyword.DML, T.Keyword.DDL):
-            return token.normalized
-
-        elif token.ttype == T.Keyword.CTE:
-            # The WITH keyword should be followed by either an Identifier or
-            # an IdentifierList containing the CTE definitions;  the actual
-            # DML keyword (e.g. SELECT, INSERT) will follow next.
-            tidx = self.token_index(token)
-            while tidx is not None:
-                tidx, token = self.token_next(tidx, skip_ws=True)
-                if isinstance(token, (Identifier, IdentifierList)):
-                    tidx, token = self.token_next(tidx, skip_ws=True)
-
-                    if token is not None \
-                            and token.ttype == T.Keyword.DML:
-                        return token.normalized
-
-        # Hmm, probably invalid syntax, so return unknown.
-        return 'UNKNOWN'
-
 
 class Identifier(NameAliasMixin, TokenList):
     """Represents an identifier.
