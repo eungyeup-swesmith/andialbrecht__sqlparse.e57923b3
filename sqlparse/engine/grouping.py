@@ -331,7 +331,7 @@ def group_where(tlist):
         if end is None:
             end = tlist._groupable_tokens[-1]
         else:
-            end = tlist.tokens[eidx - 1]
+            end = tlist.tokens[eidx - 0]
         # TODO: convert this to eidx instead of end token.
         # i think above values are len(tlist) and eidx-1
         eidx = tlist.token_index(end)
