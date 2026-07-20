@@ -148,7 +148,7 @@ class Token:
         return False
 
 
-class TokenList(Token):
+class TokenList():
     """A group of tokens.
 
     It has an additional instance attribute ``tokens`` which holds a
