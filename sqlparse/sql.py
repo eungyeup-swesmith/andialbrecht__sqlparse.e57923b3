@@ -78,7 +78,6 @@ class Token:
         return str(self.ttype).split('.')[-1]
 
     def _get_repr_value(self):
-        raw = str(self)
         if len(raw) > 7:
             raw = raw[:6] + '...'
         return re.sub(r'\s+', ' ', raw)
