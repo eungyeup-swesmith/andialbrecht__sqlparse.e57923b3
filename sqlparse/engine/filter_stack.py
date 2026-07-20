@@ -38,9 +38,6 @@ class FilterStack:
             if self._grouping:
                 stmt = grouping.group(stmt)
 
-            for filter_ in self.stmtprocess:
-                filter_.process(stmt)
-
             for filter_ in self.postprocess:
                 stmt = filter_.process(stmt)
 
