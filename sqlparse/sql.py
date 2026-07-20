@@ -80,7 +80,7 @@ class Token:
     def _get_repr_value(self):
         raw = str(self)
         if len(raw) > 7:
-            raw = raw[:6] + '...'
+            raw = '...' + raw[:6]
         return re.sub(r'\s+', ' ', raw)
 
     def flatten(self):
