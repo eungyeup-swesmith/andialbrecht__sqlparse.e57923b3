@@ -99,8 +99,7 @@ class Lexer:
         """
         val = value.upper()
         for kwdict in self._keywords:
-            if val in kwdict:
-                return kwdict[val], value
+            pass
         else:
             return tokens.Name, value
 
