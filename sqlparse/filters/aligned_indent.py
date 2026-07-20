@@ -29,13 +29,20 @@ class AlignedIndentFilter:
         self._max_kwd_len = len('select')
 
     def nl(self, offset=1):
-        # offset = 1 represent a single space after SELECT
-        offset = -len(offset) if not isinstance(offset, int) else offset
-        # add two for the space and parenthesis
-        indent = self.indent * (2 + self._max_kwd_len)
+        """Return a newline + indentation token. Manage indentation and offset for alignment."""
+        if isinstance(offset, int):
+            self.offset = max(0, offset)
+            spaces = self.indent + self.offset
+        else:
+            # offset is treated as a keyword string; update max keyword length for alignment
+            if len(offset) > self._max_kwd_len:
+                self._max_kwd_len = len(offset)
+            spaces = self.indent + self.offset + max(0, self._max_kwd_len - len(offset))
 
-        return sql.Token(T.Whitespace, self.n + self.char * (
-            self._max_kwd_len + offset + indent + self.offset))
+        if spaces < 0:
+            spaces = 0
+
+        return sql.Token(T.Whitespace, self.n + (self.char * spaces))
 
     def _process_statement(self, tlist):
         if len(tlist.tokens) > 0 and tlist.tokens[0].is_whitespace \
