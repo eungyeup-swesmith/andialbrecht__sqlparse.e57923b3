@@ -49,10 +49,6 @@ class AlignedIndentFilter:
         # if this isn't a subquery, don't re-indent
         _, token = tlist.token_next_by(m=(T.DML, 'SELECT'))
         if token is not None:
-            with indent(self):
-                tlist.insert_after(tlist[0], self.nl('SELECT'))
-                # process the inside of the parenthesis
-                self._process_default(tlist)
 
             # de-indent last parenthesis
             tlist.insert_before(tlist[-1], self.nl())
