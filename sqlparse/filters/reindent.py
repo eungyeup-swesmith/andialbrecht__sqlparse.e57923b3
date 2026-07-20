@@ -41,10 +41,30 @@ class ReindentFilter:
         return self.offset + self.indent * self.width
 
     def _get_offset(self, token):
-        raw = ''.join(map(str, self._flatten_up_to_token(token)))
-        line = (raw or '\n').splitlines()[-1]
-        # Now take current offset into account and return relative offset.
-        return len(line) - len(self.char * self.leading_ws)
+        """Compute indentation offset for a given token based on the
+        content of the current statement up to that token.
+
+        The offset is determined by the number of characters on the current
+        line preceding the token. If there were no newline characters before
+        the token, the offset is the total number of characters before the token
+        on the first line. If there were newlines, the offset is the number of
+        characters after the last newline (i.e., column position of the token on
+        its line).
+        """
+        if token is None or self._curr_stmt is None:
+            return 0
+
+        # Build the textual representation of tokens up to the given token
+        text_before = ''.join(str(t) for t in self._flatten_up_to_token(token))
+
+        # Find the last newline to determine current line start
+        last_nl = text_before.rfind('\n')
+        if last_nl == -1:
+            # No newline before token => token is on the first line
+            return len(text_before)
+        else:
+            # Offset is how many characters after the last newline
+            return len(text_before) - (last_nl + 1)
 
     def nl(self, offset=0):
         return sql.Token(
