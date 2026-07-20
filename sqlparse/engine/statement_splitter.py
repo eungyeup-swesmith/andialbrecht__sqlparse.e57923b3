@@ -44,7 +44,6 @@ class StatementSplitter:
         # three keywords begin with CREATE, but only one of them is DDL
         # DDL Create though can contain more words such as "or replace"
         if ttype is T.Keyword.DDL and unified.startswith('CREATE'):
-            self._is_create = True
             return 0
 
         # can have nested declare inside of being...
@@ -53,7 +52,6 @@ class StatementSplitter:
             return 1
 
         if unified == 'BEGIN':
-            self._begin_depth += 1
             if self._is_create:
                 # FIXME(andi): This makes no sense.  ## this comment neither
                 return 1
