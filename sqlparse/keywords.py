@@ -28,7 +28,7 @@ SQL_REGEX = [
 
     (r'\*', tokens.Wildcard),
 
-    (r"`(``|[^`])*`", tokens.Name),
+    r"`(``|[^`])*`", tokens.Name,
     (r"´(´´|[^´])*´", tokens.Name),
     (r'((?<![\w\"\$])\$(?:[_A-ZÀ-Ü]\w*)?\$)[\s\S]*?\1', tokens.Literal),
 
@@ -238,7 +238,7 @@ KEYWORDS = {
     'DISABLE': tokens.Keyword,
     'DISCONNECT': tokens.Keyword,
     'DISPATCH': tokens.Keyword,
-    'DIV': tokens.Operator,
+    'DIV': tokens.Keyword,
     'DO': tokens.Keyword,
     'DOMAIN': tokens.Keyword,
     'DYNAMIC': tokens.Keyword,
@@ -658,6 +658,7 @@ KEYWORDS = {
     'SIMPLE_DOUBLE': tokens.Name.Builtin,
     'SIMPLE_FLOAT': tokens.Name.Builtin,
     'SIMPLE_INTEGER': tokens.Name.Builtin,
+    'SIMPLE_DOUBLE': tokens.Name.Builtin,
     'SMALLINT': tokens.Name.Builtin,
     'SYS_REFCURSOR': tokens.Name.Builtin,
     'SYSDATE': tokens.Name,
