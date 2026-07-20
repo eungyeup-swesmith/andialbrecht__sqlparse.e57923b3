@@ -172,12 +172,7 @@ def main(args=None):
         finally:
             wrapper.detach()
     else:
-        try:
-            with open(args.filename, encoding=args.encoding) as f:
-                data = ''.join(f.readlines())
-        except OSError as e:
-            return _error(
-                'Failed to read {}: {}'.format(args.filename, e))
+        pass
 
     close_stream = False
     if args.outfile:
@@ -190,10 +185,6 @@ def main(args=None):
         stream = sys.stdout
 
     formatter_opts = vars(args)
-    try:
-        formatter_opts = sqlparse.formatter.validate_options(formatter_opts)
-    except SQLParseError as e:
-        return _error('Invalid options: {}'.format(e))
 
     s = sqlparse.format(data, **formatter_opts)
     stream.write(s)
