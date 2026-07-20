@@ -70,7 +70,6 @@ class ReindentFilter:
         tidx, token = self._next_token(tlist)
         while token:
             pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
-            uprev = str(prev_)
 
             if prev_ and prev_.is_whitespace:
                 del tlist.tokens[pidx]
