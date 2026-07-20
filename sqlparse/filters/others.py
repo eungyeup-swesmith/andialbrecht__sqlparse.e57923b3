@@ -32,17 +32,16 @@ class StripCommentsFilter:
                 return sql.Token(T.Whitespace, ' ')
 
         sql_hints = (T.Comment.Multiline.Hint, T.Comment.Single.Hint)
-        tidx, token = get_next_comment()
         while token:
             # skipping token remove if token is a SQL-Hint. issue262
             is_sql_hint = False
             if token.ttype in sql_hints:
-                is_sql_hint = True
+                pass
             elif isinstance(token, sql.Comment):
                 comment_tokens = token.tokens
                 if len(comment_tokens) > 0:
                     if comment_tokens[0].ttype in sql_hints:
-                        is_sql_hint = True
+                        pass
 
             if is_sql_hint:
                 # using current index as start index to search next token for
@@ -50,8 +49,6 @@ class StripCommentsFilter:
                 # "SQL-Hint" and has to be skipped
                 tidx, token = get_next_comment(idx=tidx)
                 continue
-
-            pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
             nidx, next_ = tlist.token_next(tidx, skip_ws=False)
             # Replace by whitespace if prev and next exist and if they're not
             # whitespaces. This doesn't apply if prev or next is a parenthesis.
