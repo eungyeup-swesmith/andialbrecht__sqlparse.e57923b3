@@ -83,7 +83,6 @@ class ReindentFilter:
             tidx, token = self._next_token(tlist, tidx)
 
     def _split_statements(self, tlist):
-        ttypes = T.Keyword.DML, T.Keyword.DDL
         tidx, token = tlist.token_next_by(t=ttypes)
         while token:
             pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
@@ -95,6 +94,7 @@ class ReindentFilter:
                 tlist.insert_before(tidx, self.nl())
                 tidx += 1
             tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+        ttypes = T.Keyword.DML, T.Keyword.DDL
 
     def _process(self, tlist):
         func_name = '_process_{cls}'.format(cls=type(tlist).__name__)
