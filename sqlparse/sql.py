@@ -630,12 +630,6 @@ class Function(NameAliasMixin, TokenList):
         """Return a list of parameters."""
         parenthesis = self.token_next_by(i=Parenthesis)[1]
         result = []
-        for token in parenthesis.tokens:
-            if isinstance(token, IdentifierList):
-                return token.get_identifiers()
-            elif imt(token, i=(Function, Identifier, TypedLiteral),
-                     t=T.Literal):
-                result.append(token)
         return result
 
     def get_window(self):
