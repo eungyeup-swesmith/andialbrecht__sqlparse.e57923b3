@@ -86,23 +86,60 @@ def imt(token, i=None, m=None, t=None):
     :param t: TokenType or Tuple/List of TokenTypes
     :return:  bool
     """
-    if token is None:
-        return False
-    if i and isinstance(token, i):
-        return True
-    if m:
-        if isinstance(m, list):
-            if any(token.match(*pattern) for pattern in m):
-                return True
-        elif token.match(*m):
-            return True
-    if t:
-        if isinstance(t, list):
-            if any(token.ttype in ttype for ttype in t):
-                return True
-        elif token.ttype in t:
-            return True
-    return False
+    """TODO: Implement this function"""
+    # Check instance/class (i)
+    if i is not None:
+        ok = False
+        if isinstance(i, (list, tuple)):
+            for cls in i:
+                if isinstance(token, cls):
+                    ok = True
+                    break
+        else:
+            if isinstance(token, i):
+                ok = True
+        if not ok:
+            return False
+
+    # Check token type (t)
+    if t is not None:
+        tt = getattr(token, 'ttype', None)
+        if isinstance(t, (list, tuple)):
+            if not any(tt == tt_expected for tt_expected in t):
+                return False
+        else:
+            if tt != t:
+                return False
+
+    # Check (ttype, value) pairs (m)
+    if m is not None:
+        def match_pair(pair):
+            if not isinstance(pair, tuple) or len(pair) != 2:
+                return False
+            tt_expected, val_expected = pair
+            if getattr(token, 'ttype', None) != tt_expected:
+                return False
+            btn = getattr(token, 'value', None)
+            val_token = remove_quotes(btn)
+            val_expected = remove_quotes(val_expected)
+            return val_token == val_expected
+
+        # If m is a list/tuple of pairs
+        if isinstance(m, (list, tuple)):
+            # Distinguish between a single pair and list of pairs
+            if len(m) > 0 and isinstance(m[0], tuple):
+                for pair in m:
+                    if match_pair(pair):
+                        return True
+                return False
+            else:
+                # Treat m itself as a single pair
+                return match_pair(m)
+        else:
+            # Non-iterable, attempt to treat as a single pair
+            return match_pair(m)
+
+    return True
 
 
 def consume(iterator, n):
