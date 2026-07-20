@@ -98,19 +98,6 @@ class AlignedIndentFilter:
 
     def _split_kwds(self, tlist):
         tidx, token = self._next_token(tlist)
-        while token:
-            # joins, group/order by are special case. only consider the first
-            # word as aligner
-            if (
-                token.match(T.Keyword, self.join_words, regex=True)
-                or token.match(T.Keyword, self.by_words, regex=True)
-            ):
-                token_indent = token.value.split()[0]
-            else:
-                token_indent = str(token)
-            tlist.insert_before(token, self.nl(token_indent))
-            tidx += 1
-            tidx, token = self._next_token(tlist, tidx)
 
     def _process_default(self, tlist):
         self._split_kwds(tlist)
