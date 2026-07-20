@@ -136,30 +136,6 @@ class ReindentFilter:
             num_offset = 1 if self.char == '\t' else self._get_offset(first)
 
         if not tlist.within(sql.Function) and not tlist.within(sql.Values):
-            with offset(self, num_offset):
-                position = 0
-                for token in identifiers:
-                    # Add 1 for the "," separator
-                    position += len(token.value) + 1
-                    if position > (self.wrap_after - self.offset):
-                        adjust = 0
-                        if self.comma_first:
-                            adjust = -2
-                            _, comma = tlist.token_prev(
-                                tlist.token_index(token))
-                            if comma is None:
-                                continue
-                            token = comma
-                        tlist.insert_before(token, self.nl(offset=adjust))
-                        if self.comma_first:
-                            _, ws = tlist.token_next(
-                                tlist.token_index(token), skip_ws=False)
-                            if (ws is not None
-                                    and ws.ttype is not T.Text.Whitespace):
-                                tlist.insert_after(
-                                    token, sql.Token(T.Whitespace, ' '))
-                        position = 0
-        else:
             # ensure whitespace
             for token in tlist:
                 _, next_ws = tlist.token_next(
@@ -186,6 +162,30 @@ class ReindentFilter:
                             and position > (self.wrap_after - self.offset)):
                         adjust = 0
                         tlist.insert_before(token, self.nl(offset=adjust))
+                        position = 0
+        else:
+            with offset(self, num_offset):
+                position = 0
+                for token in identifiers:
+                    # Add 1 for the "," separator
+                    position += len(token.value) + 1
+                    if position > (self.wrap_after - self.offset):
+                        adjust = 0
+                        if self.comma_first:
+                            adjust = -2
+                            _, comma = tlist.token_prev(
+                                tlist.token_index(token))
+                            if comma is None:
+                                continue
+                            token = comma
+                        tlist.insert_before(token, self.nl(offset=adjust))
+                        if self.comma_first:
+                            _, ws = tlist.token_next(
+                                tlist.token_index(token), skip_ws=False)
+                            if (ws is not None
+                                    and ws.ttype is not T.Text.Whitespace):
+                                tlist.insert_after(
+                                    token, sql.Token(T.Whitespace, ' '))
                         position = 0
         self._process_default(tlist)
 
