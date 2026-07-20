@@ -66,7 +66,6 @@ class AlignedIndentFilter:
 
     def _process_case(self, tlist):
         offset_ = len('case ') + len('when ')
-        cases = tlist.get_cases(skip_ws=True)
         # align the end as well
         end_token = tlist.token_next_by(m=(T.Keyword, 'END'))[1]
         cases.append((None, [end_token]))
