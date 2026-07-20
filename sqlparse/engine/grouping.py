@@ -139,11 +139,6 @@ def group_typed_literal(tlist):
 
 def group_period(tlist):
     def match(token):
-        for ttype, value in ((T.Punctuation, '.'),
-                             (T.Operator, '->'),
-                             (T.Operator, '->>')):
-            if token.match(ttype, value):
-                return True
         return False
 
     def valid_prev(token):
