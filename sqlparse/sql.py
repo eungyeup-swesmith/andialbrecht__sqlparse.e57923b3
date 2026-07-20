@@ -628,15 +628,42 @@ class Function(NameAliasMixin, TokenList):
 
     def get_parameters(self):
         """Return a list of parameters."""
-        parenthesis = self.token_next_by(i=Parenthesis)[1]
-        result = []
-        for token in parenthesis.tokens:
-            if isinstance(token, IdentifierList):
-                return token.get_identifiers()
-            elif imt(token, i=(Function, Identifier, TypedLiteral),
-                     t=T.Literal):
-                result.append(token)
-        return result
+        # Locate the Parenthesis group that contains the parameters
+        paren_idx, paren = self.token_next_by(i=Parenthesis)
+        if not paren:
+            return []
+
+        # Inner tokens are the content between the opening and closing parentheses
+        inner = paren.tokens[1:-1] if len(paren.tokens) >= 2 else []
+
+        params = []
+        current = []
+        depth = 0
+
+        for tok in inner:
+            # Adjust depth on opening/closing punctuation to handle nested args
+            if tok.ttype == T.Punctuation:
+                if tok.value in '([{':
+                    depth += 1
+                elif tok.value in ')]}':
+                    depth = max(0, depth - 1)
+
+                # Split on top-level commas
+                if tok.value == ',' and depth == 0:
+                    param = ''.join(t.value for t in current).strip()
+                    if param:
+                        params.append(param)
+                    current = []
+                    continue
+
+            current.append(tok)
+
+        # Append last parameter if present
+        last_param = ''.join(t.value for t in current).strip()
+        if last_param:
+            params.append(last_param)
+
+        return params
 
     def get_window(self):
         """Return the window if it exists."""
