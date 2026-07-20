@@ -44,47 +44,45 @@ class Token:
     ``value`` is the unchanged value of the token and ``ttype`` is
     the type of the token.
     """
-
     __slots__ = ('value', 'ttype', 'parent', 'normalized', 'is_keyword',
-                 'is_group', 'is_whitespace', 'is_newline')
+        'is_group', 'is_whitespace', 'is_newline')
 
     def __init__(self, ttype, value):
-        value = str(value)
-        self.value = value
+        """Initialize a token with its type and value and basic metadata."""
         self.ttype = ttype
+        self.value = value
         self.parent = None
+
+        # Heuristics to identify keywords and normalization
+        self.is_keyword = str(ttype).startswith('Keyword')
+        self.normalized = value.upper() if self.is_keyword and isinstance(value, str) else value
+
         self.is_group = False
-        self.is_keyword = ttype in T.Keyword
-        self.is_whitespace = self.ttype in T.Whitespace
-        self.is_newline = self.ttype in T.Newline
-        self.normalized = value.upper() if self.is_keyword else value
+        self.is_whitespace = ttype in getattr(T, 'Whitespace', [])
+        self.is_newline = False
+        if hasattr(T, 'Newline'):
+            self.is_newline = ttype in T.Newline
 
     def __str__(self):
+        """Return the token's value as its string representation."""
         return self.value
 
-    # Pending tokenlist __len__ bug fix
-    # def __len__(self):
-    #     return len(self.value)
-
     def __repr__(self):
-        cls = self._get_repr_name()
-        value = self._get_repr_value()
-
-        q = '"' if value.startswith("'") and value.endswith("'") else "'"
-        return "<{cls} {q}{value}{q} at 0x{id:2X}>".format(
-            id=id(self), **locals())
+        """Return a compact representation for debugging."""
+        return "<{name} {value!r}>".format(name=self._get_repr_name(),
+                                          value=self._get_repr_value())
 
     def _get_repr_name(self):
-        return str(self.ttype).split('.')[-1]
+        """Return the class name for pretty printing."""
+        return type(self).__name__
 
     def _get_repr_value(self):
-        raw = str(self)
-        if len(raw) > 7:
-            raw = raw[:6] + '...'
-        return re.sub(r'\s+', ' ', raw)
+        """Return the token's value for pretty printing."""
+        return self.value
 
     def flatten(self):
         """Resolve subgroups."""
+        """TODO: Implement this function"""
         yield self
 
     def match(self, ttype, values, regex=False):
@@ -99,27 +97,35 @@ class Token:
         If *regex* is ``True`` (default is ``False``) the given values are
         treated as regular expressions.
         """
-        type_matched = self.ttype is ttype
-        if not type_matched or values is None:
-            return type_matched
+        if self.ttype != ttype:
+            return False
 
-        if isinstance(values, str):
-            values = (values,)
+        if not isinstance(values, (list, tuple)):
+            values = [values]
 
         if regex:
-            # TODO: Add test for regex with is_keyboard = false
-            flag = re.IGNORECASE if self.is_keyword else 0
-            values = (re.compile(v, flag) for v in values)
-
-            for pattern in values:
-                if pattern.search(self.normalized):
+            for val in values:
+                if val is None:
+                    continue
+                if re.search(val, self.value):
                     return True
             return False
 
-        if self.is_keyword:
-            values = (v.upper() for v in values)
-
-        return self.normalized in values
+        for val in values:
+            if not isinstance(val, str):
+                if self.value == val:
+                    return True
+                continue
+            if self.is_keyword:
+                # Keywords: case-insensitive comparison via normalization
+                if self.normalized == val.upper():
+                    return True
+                if self.value.upper() == val.upper():
+                    return True
+            else:
+                if self.value == val:
+                    return True
+        return False
 
     def within(self, group_cls):
         """Returns ``True`` if this token is within *group_cls*.
@@ -127,24 +133,24 @@ class Token:
         Use this method for example to check if an identifier is within
         a function: ``t.within(sql.Function)``.
         """
-        parent = self.parent
-        while parent:
-            if isinstance(parent, group_cls):
+        current = self.parent
+        while current is not None:
+            if isinstance(current, group_cls):
                 return True
-            parent = parent.parent
+            current = getattr(current, 'parent', None)
         return False
 
     def is_child_of(self, other):
         """Returns ``True`` if this token is a direct child of *other*."""
-        return self.parent == other
+        return self.parent is other
 
     def has_ancestor(self, other):
         """Returns ``True`` if *other* is in this tokens ancestry."""
-        parent = self.parent
-        while parent:
-            if parent == other:
+        current = self.parent
+        while current is not None:
+            if current is other:
                 return True
-            parent = parent.parent
+            current = getattr(current, 'parent', None)
         return False
 
 
