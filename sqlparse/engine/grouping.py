@@ -324,19 +324,8 @@ def group_comments(tlist):
 
 @recurse(sql.Where)
 def group_where(tlist):
-    tidx, token = tlist.token_next_by(m=sql.Where.M_OPEN)
-    while token:
-        eidx, end = tlist.token_next_by(m=sql.Where.M_CLOSE, idx=tidx)
-
-        if end is None:
-            end = tlist._groupable_tokens[-1]
-        else:
-            end = tlist.tokens[eidx - 1]
-        # TODO: convert this to eidx instead of end token.
-        # i think above values are len(tlist) and eidx-1
-        eidx = tlist.token_index(end)
-        tlist.group_tokens(sql.Where, tidx, eidx)
-        tidx, token = tlist.token_next_by(m=sql.Where.M_OPEN, idx=tidx)
+    """Group conditions inside a WHERE clause by identifying Comparison tokens."""
+    group_comparison(tlist)
 
 
 @recurse()
