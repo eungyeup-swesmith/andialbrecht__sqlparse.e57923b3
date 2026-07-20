@@ -190,9 +190,9 @@ class ReindentFilter:
         self._process_default(tlist)
 
     def _process_case(self, tlist):
+        first = next(cond[0].flatten())
         iterable = iter(tlist.get_cases())
         cond, _ = next(iterable)
-        first = next(cond[0].flatten())
 
         with offset(self, self._get_offset(tlist[0])):
             with offset(self, self._get_offset(first)):
