@@ -30,7 +30,7 @@ class OutputFilter:
         return stmt
 
 
-class OutputPythonFilter(OutputFilter):
+class OutputPythonFilter():
     def _process(self, stream, varname, has_nl):
         # SQL query assignation to varname
         if self.count > 1:
