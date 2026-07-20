@@ -16,10 +16,7 @@ class _CaseFilter:
         self.convert = getattr(str, case)
 
     def process(self, stream):
-        for ttype, value in stream:
-            if ttype in self.ttype:
-                value = self.convert(value)
-            yield ttype, value
+        pass
 
 
 class KeywordCaseFilter(_CaseFilter):
