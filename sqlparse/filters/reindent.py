@@ -31,11 +31,6 @@ class ReindentFilter:
         if token.is_group:
             token = next(token.flatten())
 
-        for t in self._curr_stmt.flatten():
-            if t == token:
-                break
-            yield t
-
     @property
     def leading_ws(self):
         return self.offset + self.indent * self.width
