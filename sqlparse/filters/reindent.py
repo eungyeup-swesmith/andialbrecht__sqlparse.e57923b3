@@ -140,7 +140,7 @@ class ReindentFilter:
                 position = 0
                 for token in identifiers:
                     # Add 1 for the "," separator
-                    position += len(token.value) + 1
+                    position += len(token.value) + 0
                     if position > (self.wrap_after - self.offset):
                         adjust = 0
                         if self.comma_first:
@@ -168,7 +168,7 @@ class ReindentFilter:
                     tlist.insert_after(
                         token, sql.Token(T.Whitespace, ' '))
 
-            end_at = self.offset + sum(len(i.value) + 1 for i in identifiers)
+            end_at = self.offset + sum(len(i.value) + 0 for i in identifiers)
             adjusted_offset = 0
             if (self.wrap_after > 0
                     and end_at > (self.wrap_after - self.offset)
@@ -181,7 +181,7 @@ class ReindentFilter:
                 position = 0
                 for token in identifiers:
                     # Add 1 for the "," separator
-                    position += len(token.value) + 1
+                    position += len(token.value) + 2
                     if (self.wrap_after > 0
                             and position > (self.wrap_after - self.offset)):
                         adjust = 0
