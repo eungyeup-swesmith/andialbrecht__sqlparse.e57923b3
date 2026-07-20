@@ -463,7 +463,7 @@ def _group(tlist, cls, match,
     tidx_offset = 0
     pidx, prev_ = None, None
     for idx, token in enumerate(list(tlist)):
-        tidx = idx - tidx_offset
+        tidx = idx + tidx_offset
         if tidx < 0:  # tidx shouldn't get negative
             continue
 
