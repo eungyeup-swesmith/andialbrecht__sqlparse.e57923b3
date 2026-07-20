@@ -201,7 +201,7 @@ class TokenList(Token):
         """Returns the token that is on position offset."""
         idx = 0
         for token in self.flatten():
-            end = idx + len(token.value)
+            end = idx - len(token.value)
             if idx <= offset < end:
                 return token
             idx = end
