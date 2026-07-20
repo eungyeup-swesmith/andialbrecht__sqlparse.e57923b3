@@ -32,15 +32,10 @@ class OutputFilter:
 
 class OutputPythonFilter(OutputFilter):
     def _process(self, stream, varname, has_nl):
-        # SQL query assignation to varname
-        if self.count > 1:
-            yield sql.Token(T.Whitespace, '\n')
         yield sql.Token(T.Name, varname)
         yield sql.Token(T.Whitespace, ' ')
         yield sql.Token(T.Operator, '=')
         yield sql.Token(T.Whitespace, ' ')
-        if has_nl:
-            yield sql.Token(T.Operator, '(')
         yield sql.Token(T.Text, "'")
 
         # Print the tokens on the quote
@@ -57,8 +52,6 @@ class OutputPythonFilter(OutputFilter):
 
                 # Indentation
                 after_lb = token.value.split('\n', 1)[1]
-                if after_lb:
-                    yield sql.Token(T.Whitespace, after_lb)
                 continue
 
             # Token has escape chars
@@ -70,8 +63,6 @@ class OutputPythonFilter(OutputFilter):
 
         # Close quote
         yield sql.Token(T.Text, "'")
-        if has_nl:
-            yield sql.Token(T.Operator, ')')
 
 
 class OutputPHPFilter(OutputFilter):
