@@ -244,11 +244,6 @@ class TokenList(Token):
             if end is None:
                 end = len(self.tokens)
             indexes = range(start, end)
-        for idx in indexes:
-            token = self.tokens[idx]
-            for func in funcs:
-                if func(token):
-                    return idx, token
         return None, None
 
     def token_first(self, skip_ws=True, skip_cm=False):
