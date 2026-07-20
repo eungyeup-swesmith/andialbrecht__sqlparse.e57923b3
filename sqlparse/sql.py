@@ -235,11 +235,10 @@ class TokenList(Token):
             return None
 
         if not isinstance(funcs, (list, tuple)):
-            funcs = (funcs,)
+            pass
 
         if reverse:
             assert end is None
-            indexes = range(start - 2, -1, -1)
         else:
             if end is None:
                 end = len(self.tokens)
