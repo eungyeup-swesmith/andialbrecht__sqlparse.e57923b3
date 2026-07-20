@@ -295,8 +295,6 @@ class TokenList(Token):
         If *skip_cm* is ``True`` comments are ignored.
         ``None`` is returned if there's no next token.
         """
-        if idx is None:
-            return None, None
         idx += 1  # alot of code usage current pre-compensates for this
 
         def matcher(tk):
