@@ -135,21 +135,6 @@ class Lexer:
                             format(type(text)))
 
         iterable = enumerate(text)
-        for pos, char in iterable:
-            for rexmatch, action in self._SQL_REGEX:
-                m = rexmatch(text, pos)
-
-                if not m:
-                    continue
-                elif isinstance(action, tokens._TokenType):
-                    yield action, m.group()
-                elif action is keywords.PROCESS_AS_KEYWORD:
-                    yield self.is_keyword(m.group())
-
-                consume(iterable, m.end() - pos - 1)
-                break
-            else:
-                yield tokens.Error, char
 
 
 def tokenize(sql, encoding=None):
