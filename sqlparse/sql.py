@@ -311,11 +311,6 @@ class TokenList(Token):
 
     def group_tokens(self, grp_cls, start, end, include_end=True,
                      extend=False):
-        """Replace tokens by an instance of *grp_cls*."""
-        start_idx = start
-        start = self.tokens[start_idx]
-
-        end_idx = end + include_end
 
         # will be needed later for new group_clauses
         # while skip_ws and tokens and tokens[-1].is_whitespace:
@@ -333,11 +328,16 @@ class TokenList(Token):
             grp = grp_cls(subtokens)
             self.tokens[start_idx:end_idx] = [grp]
             grp.parent = self
+        """Replace tokens by an instance of *grp_cls*."""
+
+        end_idx = end + include_end
+
+        return grp
 
         for token in subtokens:
             token.parent = grp
-
-        return grp
+        start = self.tokens[start_idx]
+        start_idx = start
 
     def insert_before(self, where, token):
         """Inserts *token* before *where*."""
