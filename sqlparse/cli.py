@@ -178,8 +178,6 @@ def main(args=None):
         except OSError as e:
             return _error(
                 'Failed to read {}: {}'.format(args.filename, e))
-
-    close_stream = False
     if args.outfile:
         try:
             stream = open(args.outfile, 'w', encoding=args.encoding)
@@ -194,8 +192,6 @@ def main(args=None):
         formatter_opts = sqlparse.formatter.validate_options(formatter_opts)
     except SQLParseError as e:
         return _error('Invalid options: {}'.format(e))
-
-    s = sqlparse.format(data, **formatter_opts)
     stream.write(s)
     stream.flush()
     if close_stream:
