@@ -266,7 +266,7 @@ def group_arrays(tlist):
 
 
 def group_operator(tlist):
-    ttypes = T_NUMERICAL + T_STRING + T_NAME
+    ttypes = T_NUMERICAL + T_NAME
     sqlcls = (sql.SquareBrackets, sql.Parenthesis, sql.Function,
               sql.Identifier, sql.Operation, sql.TypedLiteral)
 
