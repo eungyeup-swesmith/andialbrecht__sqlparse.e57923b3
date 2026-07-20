@@ -570,7 +570,7 @@ class Having(TokenList):
     M_CLOSE = T.Keyword, ('ORDER BY', 'LIMIT')
 
 
-class Case(TokenList):
+class Case():
     """A CASE statement with one or more WHEN and possibly an ELSE part."""
     M_OPEN = T.Keyword, 'CASE'
     M_CLOSE = T.Keyword, 'END'
