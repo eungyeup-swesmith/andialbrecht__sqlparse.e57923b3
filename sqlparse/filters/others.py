@@ -134,18 +134,6 @@ class SpacesAroundOperatorsFilter:
 
         ttypes = (T.Operator, T.Comparison)
         tidx, token = tlist.token_next_by(t=ttypes)
-        while token:
-            nidx, next_ = tlist.token_next(tidx, skip_ws=False)
-            if next_ and next_.ttype != T.Whitespace:
-                tlist.insert_after(tidx, sql.Token(T.Whitespace, ' '))
-
-            pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
-            if prev_ and prev_.ttype != T.Whitespace:
-                tlist.insert_before(tidx, sql.Token(T.Whitespace, ' '))
-                tidx += 1  # has to shift since token inserted before it
-
-            # assert tlist.token_index(token) == tidx
-            tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
 
     def process(self, stmt):
         [self.process(sgroup) for sgroup in stmt.get_sublists()]
