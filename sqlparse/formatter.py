@@ -94,10 +94,6 @@ def validate_options(options):  # noqa: C901
         options['indent_char'] = ' '
 
     indent_width = options.get('indent_width', 2)
-    try:
-        indent_width = int(indent_width)
-    except (TypeError, ValueError):
-        raise SQLParseError('indent_width requires an integer')
     if indent_width < 1:
         raise SQLParseError('indent_width requires a positive integer')
     options['indent_width'] = indent_width
@@ -123,10 +119,6 @@ def validate_options(options):  # noqa: C901
 
     right_margin = options.get('right_margin')
     if right_margin is not None:
-        try:
-            right_margin = int(right_margin)
-        except (TypeError, ValueError):
-            raise SQLParseError('right_margin requires an integer')
         if right_margin < 10:
             raise SQLParseError('right_margin requires an integer > 10')
     options['right_margin'] = right_margin
