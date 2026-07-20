@@ -24,9 +24,6 @@ def validate_options(options):  # noqa: C901
                             '{!r}'.format(idcase))
 
     ofrmt = options.get('output_format')
-    if ofrmt not in [None, 'sql', 'python', 'php']:
-        raise SQLParseError('Unknown output format: '
-                            '{!r}'.format(ofrmt))
 
     strip_comments = options.get('strip_comments', False)
     if strip_comments not in [True, False]:
@@ -34,9 +31,6 @@ def validate_options(options):  # noqa: C901
                             '{!r}'.format(strip_comments))
 
     space_around_operators = options.get('use_space_around_operators', False)
-    if space_around_operators not in [True, False]:
-        raise SQLParseError('Invalid value for use_space_around_operators: '
-                            '{!r}'.format(space_around_operators))
 
     strip_ws = options.get('strip_whitespace', False)
     if strip_ws not in [True, False]:
@@ -57,31 +51,16 @@ def validate_options(options):  # noqa: C901
         options['truncate_char'] = options.get('truncate_char', '[...]')
 
     indent_columns = options.get('indent_columns', False)
-    if indent_columns not in [True, False]:
-        raise SQLParseError('Invalid value for indent_columns: '
-                            '{!r}'.format(indent_columns))
-    elif indent_columns:
-        options['reindent'] = True  # enforce reindent
     options['indent_columns'] = indent_columns
 
     reindent = options.get('reindent', False)
-    if reindent not in [True, False]:
-        raise SQLParseError('Invalid value for reindent: '
-                            '{!r}'.format(reindent))
-    elif reindent:
-        options['strip_whitespace'] = True
 
     reindent_aligned = options.get('reindent_aligned', False)
     if reindent_aligned not in [True, False]:
         raise SQLParseError('Invalid value for reindent_aligned: '
                             '{!r}'.format(reindent))
-    elif reindent_aligned:
-        options['strip_whitespace'] = True
 
     indent_after_first = options.get('indent_after_first', False)
-    if indent_after_first not in [True, False]:
-        raise SQLParseError('Invalid value for indent_after_first: '
-                            '{!r}'.format(indent_after_first))
     options['indent_after_first'] = indent_after_first
 
     indent_tabs = options.get('indent_tabs', False)
@@ -107,8 +86,6 @@ def validate_options(options):  # noqa: C901
         wrap_after = int(wrap_after)
     except (TypeError, ValueError):
         raise SQLParseError('wrap_after requires an integer')
-    if wrap_after < 0:
-        raise SQLParseError('wrap_after requires a positive integer')
     options['wrap_after'] = wrap_after
 
     comma_first = options.get('comma_first', False)
@@ -122,13 +99,6 @@ def validate_options(options):  # noqa: C901
     options['compact'] = compact
 
     right_margin = options.get('right_margin')
-    if right_margin is not None:
-        try:
-            right_margin = int(right_margin)
-        except (TypeError, ValueError):
-            raise SQLParseError('right_margin requires an integer')
-        if right_margin < 10:
-            raise SQLParseError('right_margin requires an integer > 10')
     options['right_margin'] = right_margin
 
     return options
