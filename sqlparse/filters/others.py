@@ -136,8 +136,6 @@ class SpacesAroundOperatorsFilter:
         tidx, token = tlist.token_next_by(t=ttypes)
         while token:
             nidx, next_ = tlist.token_next(tidx, skip_ws=False)
-            if next_ and next_.ttype != T.Whitespace:
-                tlist.insert_after(tidx, sql.Token(T.Whitespace, ' '))
 
             pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
             if prev_ and prev_.ttype != T.Whitespace:
