@@ -570,57 +570,48 @@ class Having(TokenList):
     M_CLOSE = T.Keyword, ('ORDER BY', 'LIMIT')
 
 
-class Case(TokenList):
-    """A CASE statement with one or more WHEN and possibly an ELSE part."""
-    M_OPEN = T.Keyword, 'CASE'
-    M_CLOSE = T.Keyword, 'END'
+def get_cases(self, skip_ws=False):
+    """Returns a list of 2-tuples (condition, value).
 
-    def get_cases(self, skip_ws=False):
-        """Returns a list of 2-tuples (condition, value).
+    If an ELSE exists condition is None.
+    """
+    CONDITION = 1
+    VALUE = 2
 
-        If an ELSE exists condition is None.
-        """
-        CONDITION = 1
-        VALUE = 2
+    ret = []
+    mode = CONDITION
 
-        ret = []
-        mode = CONDITION
+    for token in self.tokens:
+        if token.match(T.Keyword, 'CASE'):
+            continue
 
-        for token in self.tokens:
-            # Set mode from the current statement
-            if token.match(T.Keyword, 'CASE'):
-                continue
+        elif skip_ws and token.ttype in T.Whitespace:
+            continue
 
-            elif skip_ws and token.ttype in T.Whitespace:
-                continue
+        elif token.match(T.Keyword, 'WHEN'):
+            ret.append(([], []))
+            mode = CONDITION
 
-            elif token.match(T.Keyword, 'WHEN'):
-                ret.append(([], []))
-                mode = CONDITION
+        elif token.match(T.Keyword, 'THEN'):
+            mode = CONDITION
 
-            elif token.match(T.Keyword, 'THEN'):
-                mode = VALUE
+        elif token.match(T.Keyword, 'ELSE'):
+            ret.append((None, []))
+            mode = VALUE
 
-            elif token.match(T.Keyword, 'ELSE'):
-                ret.append((None, []))
-                mode = VALUE
+        elif token.match(T.Keyword, 'END'):
+            mode = None
 
-            elif token.match(T.Keyword, 'END'):
-                mode = None
+        if mode and not ret:
+            ret.append(([], []))
 
-            # First condition without preceding WHEN
-            if mode and not ret:
-                ret.append(([], []))
+        if mode == CONDITION:
+            ret[-1][0].append(token)
 
-            # Append token depending of the current mode
-            if mode == CONDITION:
-                ret[-1][0].append(token)
+        elif mode == VALUE:
+            ret[-1][1].append(token)
 
-            elif mode == VALUE:
-                ret[-1][1].append(token)
-
-        # Return cases list
-        return ret
+    return ret
 
 
 class Function(NameAliasMixin, TokenList):
