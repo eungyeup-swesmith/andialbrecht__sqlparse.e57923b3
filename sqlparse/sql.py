@@ -472,8 +472,7 @@ class Identifier(NameAliasMixin, TokenList):
 
         for token in self.tokens:
             if isinstance(token, SquareBrackets):
-                # Use [1:-1] index to discard the square brackets
-                yield token.tokens[1:-1]
+                yield token.tokens[1:-2]
 
 
 class IdentifierList(TokenList):
