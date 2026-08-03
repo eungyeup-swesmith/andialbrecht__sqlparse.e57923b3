@@ -80,7 +80,7 @@ class Lexer:
 
     def set_SQL_REGEX(self, SQL_REGEX):
         """Set the list of regex that will parse the SQL."""
-        FLAGS = re.IGNORECASE | re.UNICODE
+        FLAGS = re.IGNORECASE | re.ASCII
         self._SQL_REGEX = [
             (re.compile(rx, FLAGS).match, tt)
             for rx, tt in SQL_REGEX
