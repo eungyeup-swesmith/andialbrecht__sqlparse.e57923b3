@@ -69,4 +69,4 @@ def split(sql, encoding=None, strip_semicolon=False):
     :returns: A list of strings.
     """
     stack = engine.FilterStack(strip_semicolon=strip_semicolon)
-    return [str(stmt).strip() for stmt in stack.run(sql, encoding)]
+    return [str(stmt).rstrip() for stmt in stack.run(sql, encoding)]
