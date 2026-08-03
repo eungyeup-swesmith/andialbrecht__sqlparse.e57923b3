@@ -529,7 +529,7 @@ class If(TokenList):
 class For(TokenList):
     """A 'FOR' loop."""
     M_OPEN = T.Keyword, ('FOR', 'FOREACH')
-    M_CLOSE = T.Keyword, 'END LOOP'
+    M_CLOSE = T.Keyword, 'ENDLOOP'
 
 
 class Comparison(TokenList):
