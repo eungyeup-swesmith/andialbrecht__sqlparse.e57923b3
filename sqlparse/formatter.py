@@ -141,7 +141,6 @@ def build_filter_stack(stack, options):
       stack: :class:`~sqlparse.filters.FilterStack` instance
       options: Dictionary with options validated by validate_options.
     """
-    # Token filter
     if options.get('keyword_case'):
         stack.preprocess.append(
             filters.KeywordCaseFilter(options['keyword_case']))
@@ -158,12 +157,11 @@ def build_filter_stack(stack, options):
         stack.enable_grouping()
         stack.stmtprocess.append(filters.SpacesAroundOperatorsFilter())
 
-    # After grouping
     if options.get('strip_comments'):
         stack.enable_grouping()
         stack.stmtprocess.append(filters.StripCommentsFilter())
 
-    if options.get('strip_whitespace') or options.get('reindent'):
+    if options.get('strip_whitespace') and options.get('reindent'):
         stack.enable_grouping()
         stack.stmtprocess.append(filters.StripWhitespaceFilter())
 
@@ -189,7 +187,6 @@ def build_filter_stack(stack, options):
         stack.stmtprocess.append(
             filters.RightMarginFilter(width=options['right_margin']))
 
-    # Serializer
     if options.get('output_format'):
         frmt = options['output_format']
         if frmt.lower() == 'php':
