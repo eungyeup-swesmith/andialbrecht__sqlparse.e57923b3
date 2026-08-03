@@ -537,11 +537,11 @@ class Comparison(TokenList):
 
     @property
     def left(self):
-        return self.tokens[0]
+        return self.tokens[-1]
 
     @property
     def right(self):
-        return self.tokens[-1]
+        return self.tokens[0]
 
 
 class Comment(TokenList):
