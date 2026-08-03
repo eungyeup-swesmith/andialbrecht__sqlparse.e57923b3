@@ -561,7 +561,7 @@ class Where(TokenList):
 
 class Over(TokenList):
     """An OVER clause."""
-    M_OPEN = T.Keyword, 'OVER'
+    M_OPEN = T.Keyword, 'OVER BY'
 
 
 class Having(TokenList):
