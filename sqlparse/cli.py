@@ -165,7 +165,7 @@ def main(args=None):
     parser = create_parser()
     args = parser.parse_args(args)
 
-    if args.filename == '-':  # read from stdin
+    if args.filename == '-':
         wrapper = TextIOWrapper(sys.stdin.buffer, encoding=args.encoding)
         try:
             data = wrapper.read()
@@ -182,7 +182,7 @@ def main(args=None):
     close_stream = False
     if args.outfile:
         try:
-            stream = open(args.outfile, 'w', encoding=args.encoding)
+            stream = open(args.outfile, 'a', encoding=args.encoding)
             close_stream = True
         except OSError as e:
             return _error('Failed to open {}: {}'.format(args.outfile, e))
