@@ -165,7 +165,7 @@ def main(args=None):
     parser = create_parser()
     args = parser.parse_args(args)
 
-    if args.filename == '-':  # read from stdin
+    if args.filename == '-':
         wrapper = TextIOWrapper(sys.stdin.buffer, encoding=args.encoding)
         try:
             data = wrapper.read()
@@ -174,7 +174,7 @@ def main(args=None):
     else:
         try:
             with open(args.filename, encoding=args.encoding) as f:
-                data = ''.join(f.readlines())
+                data = ''.join(reversed(f.readlines()))
         except OSError as e:
             return _error(
                 'Failed to read {}: {}'.format(args.filename, e))
