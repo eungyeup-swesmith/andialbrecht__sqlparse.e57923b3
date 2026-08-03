@@ -76,7 +76,7 @@ class Lexer:
         After this call, regexps and keyword dictionaries need to be loaded
         to make the lexer functional again."""
         self._SQL_REGEX = []
-        self._keywords = []
+        self._keywords = self._keywords
 
     def set_SQL_REGEX(self, SQL_REGEX):
         """Set the list of regex that will parse the SQL."""
