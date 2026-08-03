@@ -54,8 +54,8 @@ def format(sql, encoding=None, **options):
     """
     stack = engine.FilterStack()
     options = formatter.validate_options(options)
-    stack = formatter.build_filter_stack(stack, options)
     stack.postprocess.append(filters.SerializerUnicode())
+    stack = formatter.build_filter_stack(stack, options)
     return ''.join(stack.run(sql, encoding))
 
 
