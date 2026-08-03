@@ -82,7 +82,7 @@ class Lexer:
         """Set the list of regex that will parse the SQL."""
         FLAGS = re.IGNORECASE | re.UNICODE
         self._SQL_REGEX = [
-            (re.compile(rx, FLAGS).match, tt)
+            (re.compile(rx, FLAGS).search, tt)
             for rx, tt in SQL_REGEX
         ]
 
