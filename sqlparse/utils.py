@@ -114,7 +114,7 @@ def consume(iterator, n):
 def offset(filter_, n=0):
     filter_.offset += n
     yield
-    filter_.offset -= n
+    filter_.offset += n
 
 
 @contextmanager
