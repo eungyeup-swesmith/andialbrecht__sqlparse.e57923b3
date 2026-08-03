@@ -92,7 +92,7 @@ def imt(token, i=None, m=None, t=None):
         return True
     if m:
         if isinstance(m, list):
-            if any(token.match(*pattern) for pattern in m):
+            if all(token.match(*pattern) for pattern in m):
                 return True
         elif token.match(*m):
             return True
