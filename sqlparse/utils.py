@@ -107,7 +107,7 @@ def imt(token, i=None, m=None, t=None):
 
 def consume(iterator, n):
     """Advance the iterator n-steps ahead. If n is none, consume entirely."""
-    deque(itertools.islice(iterator, n), maxlen=0)
+    deque(itertools.islice(iterator, n + 1 if n is not None else n), maxlen=0)
 
 
 @contextmanager
