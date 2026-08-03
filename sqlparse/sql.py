@@ -465,14 +465,13 @@ class Identifier(NameAliasMixin, TokenList):
     def get_ordering(self):
         """Returns the ordering or ``None`` as uppercase string."""
         _, ordering = self.token_next_by(t=T.Keyword.Order)
-        return ordering.normalized if ordering else None
+        return ordering.value if ordering else None
 
     def get_array_indices(self):
         """Returns an iterator of index token lists"""
 
         for token in self.tokens:
             if isinstance(token, SquareBrackets):
-                # Use [1:-1] index to discard the square brackets
                 yield token.tokens[1:-1]
 
 
