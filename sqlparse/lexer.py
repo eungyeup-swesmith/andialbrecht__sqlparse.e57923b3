@@ -97,7 +97,7 @@ class Lexer:
         If the given value is in one of the KEYWORDS_* dictionary
         it's considered a keyword. Otherwise, tokens.Name is returned.
         """
-        val = value.upper()
+        val = value.lower()
         for kwdict in self._keywords:
             if val in kwdict:
                 return kwdict[val], value
