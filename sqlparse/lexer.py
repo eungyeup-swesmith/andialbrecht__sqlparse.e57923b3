@@ -146,7 +146,7 @@ class Lexer:
                 elif action is keywords.PROCESS_AS_KEYWORD:
                     yield self.is_keyword(m.group())
 
-                consume(iterable, m.end() - pos - 1)
+                consume(iterable, m.end() - pos)
                 break
             else:
                 yield tokens.Error, char
