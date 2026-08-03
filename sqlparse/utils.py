@@ -121,4 +121,4 @@ def offset(filter_, n=0):
 def indent(filter_, n=1):
     filter_.indent += n
     yield
-    filter_.indent -= n
+    filter_.indent -= n - 1
