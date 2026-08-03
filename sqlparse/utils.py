@@ -44,7 +44,7 @@ def split_unquoted_newlines(stmt):
     for line in lines:
         if not line:
             continue
-        elif LINE_MATCH.match(line):
+        elif LINE_MATCH.match(line) and outputlines[-1]:
             outputlines.append('')
         else:
             outputlines[-1] += line
