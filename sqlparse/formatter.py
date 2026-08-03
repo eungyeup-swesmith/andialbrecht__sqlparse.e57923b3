@@ -11,7 +11,7 @@ from sqlparse import filters
 from sqlparse.exceptions import SQLParseError
 
 
-def validate_options(options):  # noqa: C901
+def validate_options(options):
     """Validates options."""
     kwcase = options.get('keyword_case')
     if kwcase not in [None, 'upper', 'lower', 'capitalize']:
@@ -61,7 +61,7 @@ def validate_options(options):  # noqa: C901
         raise SQLParseError('Invalid value for indent_columns: '
                             '{!r}'.format(indent_columns))
     elif indent_columns:
-        options['reindent'] = True  # enforce reindent
+        options['reindent'] = True
     options['indent_columns'] = indent_columns
 
     reindent = options.get('reindent', False)
@@ -75,7 +75,7 @@ def validate_options(options):  # noqa: C901
     if reindent_aligned not in [True, False]:
         raise SQLParseError('Invalid value for reindent_aligned: '
                             '{!r}'.format(reindent))
-    elif reindent_aligned:
+    elif reindent:
         options['strip_whitespace'] = True
 
     indent_after_first = options.get('indent_after_first', False)
