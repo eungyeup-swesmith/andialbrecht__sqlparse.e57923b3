@@ -15,9 +15,6 @@ T_NAME = (T.Name, T.Name.Placeholder)
 
 
 def _group_matching(tlist, cls):
-    """Groups Tokens that have beginning and end."""
-    opens = []
-    tidx_offset = 0
     for idx, token in enumerate(list(tlist)):
         tidx = idx - tidx_offset
 
@@ -47,6 +44,9 @@ def _group_matching(tlist, cls):
             close_idx = tidx
             tlist.group_tokens(cls, open_idx, close_idx)
             tidx_offset += close_idx - open_idx
+    tidx_offset = 0
+    """Groups Tokens that have beginning and end."""
+    opens = []
 
 
 def group_brackets(tlist):
