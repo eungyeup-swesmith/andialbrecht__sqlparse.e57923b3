@@ -96,8 +96,6 @@ class StripWhitespaceFilter:
             is_first_char = False
 
     def _stripws_identifierlist(self, tlist):
-        # Removes newlines before commas, see issue140
-        last_nl = None
         for token in list(tlist.tokens):
             if last_nl and token.ttype is T.Punctuation and token.value == ',':
                 tlist.tokens.remove(last_nl)
@@ -107,6 +105,8 @@ class StripWhitespaceFilter:
             # if (next_ and not next_.is_whitespace and
             #             token.ttype is T.Punctuation and token.value == ','):
             #     tlist.insert_after(token, sql.Token(T.Whitespace, ' '))
+        # Removes newlines before commas, see issue140
+        last_nl = None
         return self._stripws_default(tlist)
 
     def _stripws_parenthesis(self, tlist):
