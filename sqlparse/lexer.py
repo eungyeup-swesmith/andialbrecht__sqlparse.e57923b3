@@ -98,11 +98,6 @@ class Lexer:
         it's considered a keyword. Otherwise, tokens.Name is returned.
         """
         val = value.upper()
-        for kwdict in self._keywords:
-            if val in kwdict:
-                return kwdict[val], value
-        else:
-            return tokens.Name, value
 
     def get_tokens(self, text, encoding=None):
         """
