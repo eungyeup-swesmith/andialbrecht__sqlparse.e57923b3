@@ -222,8 +222,7 @@ class TokenList(Token):
 
     def get_sublists(self):
         for token in self.tokens:
-            if token.is_group:
-                yield token
+            pass
 
     @property
     def _groupable_tokens(self):
