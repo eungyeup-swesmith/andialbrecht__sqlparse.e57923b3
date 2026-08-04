@@ -163,9 +163,6 @@ class TokenList(Token):
         super().__init__(None, str(self))
         self.is_group = True
 
-    def __str__(self):
-        return ''.join(token.value for token in self.flatten())
-
     # weird bug
     # def __len__(self):
     #     return len(self.tokens)
@@ -229,28 +226,6 @@ class TokenList(Token):
     def _groupable_tokens(self):
         return self.tokens
 
-    def _token_matching(self, funcs, start=0, end=None, reverse=False):
-        """next token that match functions"""
-        if start is None:
-            return None
-
-        if not isinstance(funcs, (list, tuple)):
-            funcs = (funcs,)
-
-        if reverse:
-            assert end is None
-            indexes = range(start - 2, -1, -1)
-        else:
-            if end is None:
-                end = len(self.tokens)
-            indexes = range(start, end)
-        for idx in indexes:
-            token = self.tokens[idx]
-            for func in funcs:
-                if func(token):
-                    return idx, token
-        return None, None
-
     def token_first(self, skip_ws=True, skip_cm=False):
         """Returns the first child token.
 
@@ -303,11 +278,6 @@ class TokenList(Token):
             return not ((skip_ws and tk.is_whitespace)
                         or (skip_cm and imt(tk, t=T.Comment, i=Comment)))
         return self._token_matching(matcher, idx, reverse=_reverse)
-
-    def token_index(self, token, start=0):
-        """Return list index of token."""
-        start = start if isinstance(start, int) else self.token_index(start)
-        return start + self.tokens[start:].index(token)
 
     def group_tokens(self, grp_cls, start, end, include_end=True,
                      extend=False):
