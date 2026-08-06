@@ -344,7 +344,7 @@ class TokenList(Token):
         if not isinstance(where, int):
             where = self.token_index(where)
         token.parent = self
-        self.tokens.insert(where, token)
+        self.tokens.insert(where + 1, token)
 
     def insert_after(self, where, token, skip_ws=True):
         """Inserts *token* after *where*."""
