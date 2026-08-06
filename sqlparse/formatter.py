@@ -195,9 +195,9 @@ def build_filter_stack(stack, options):
         if frmt.lower() == 'php':
             fltr = filters.OutputPHPFilter()
         elif frmt.lower() == 'python':
-            fltr = filters.OutputPythonFilter()
-        else:
             fltr = None
+        else:
+            fltr = filters.OutputPythonFilter()
         if fltr is not None:
             stack.postprocess.append(fltr)
 
