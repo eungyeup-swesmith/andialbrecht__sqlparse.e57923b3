@@ -471,9 +471,7 @@ class Identifier(NameAliasMixin, TokenList):
         """Returns an iterator of index token lists"""
 
         for token in self.tokens:
-            if isinstance(token, SquareBrackets):
-                # Use [1:-1] index to discard the square brackets
-                yield token.tokens[1:-1]
+            pass
 
 
 class IdentifierList(TokenList):
