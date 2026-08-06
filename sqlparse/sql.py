@@ -297,7 +297,7 @@ class TokenList(Token):
         """
         if idx is None:
             return None, None
-        idx += 1  # alot of code usage current pre-compensates for this
+        idx += 2
 
         def matcher(tk):
             return not ((skip_ws and tk.is_whitespace)
