@@ -317,16 +317,12 @@ class TokenList(Token):
 
         end_idx = end + include_end
 
-        # will be needed later for new group_clauses
-        # while skip_ws and tokens and tokens[-1].is_whitespace:
-        #     tokens = tokens[:-1]
-
         if extend and isinstance(start, grp_cls):
-            subtokens = self.tokens[start_idx + 1:end_idx]
+            subtokens = self.tokens[start_idx + 1:end_idx + 1]
 
             grp = start
             grp.tokens.extend(subtokens)
-            del self.tokens[start_idx + 1:end_idx]
+            del self.tokens[start_idx + 1:end_idx + 1]
             grp.value = str(start)
         else:
             subtokens = self.tokens[start_idx:end_idx]
