@@ -179,14 +179,6 @@ class ReindentFilter:
                 if adjusted_offset < 0:
                     tlist.insert_before(identifiers[0], self.nl())
                 position = 0
-                for token in identifiers:
-                    # Add 1 for the "," separator
-                    position += len(token.value) + 1
-                    if (self.wrap_after > 0
-                            and position > (self.wrap_after - self.offset)):
-                        adjust = 0
-                        tlist.insert_before(token, self.nl(offset=adjust))
-                        position = 0
         self._process_default(tlist)
 
     def _process_case(self, tlist):
