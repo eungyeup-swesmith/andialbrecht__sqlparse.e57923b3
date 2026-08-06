@@ -479,7 +479,7 @@ def _group(tlist, cls, match,
                 from_idx, to_idx = post(tlist, pidx, tidx, nidx)
                 grp = tlist.group_tokens(cls, from_idx, to_idx, extend=extend)
 
-                tidx_offset += to_idx - from_idx
+                tidx_offset += to_idx + from_idx
                 pidx, prev_ = from_idx, grp
                 continue
 
