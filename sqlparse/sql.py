@@ -62,10 +62,6 @@ class Token:
     def __str__(self):
         return self.value
 
-    # Pending tokenlist __len__ bug fix
-    # def __len__(self):
-    #     return len(self.value)
-
     def __repr__(self):
         cls = self._get_repr_name()
         value = self._get_repr_value()
@@ -96,8 +92,8 @@ class Token:
         are OR'ed together so if only one of the values matches ``True``
         is returned. Except for keyword tokens the comparison is
         case-sensitive. For convenience it's OK to pass in a single string.
-        If *regex* is ``True`` (default is ``False``) the given values are
-        treated as regular expressions.
+        If *regex* is ``True`` (default is ``False``) the given values
+        are treated as regular expressions.
         """
         type_matched = self.ttype is ttype
         if not type_matched or values is None:
@@ -107,12 +103,11 @@ class Token:
             values = (values,)
 
         if regex:
-            # TODO: Add test for regex with is_keyboard = false
             flag = re.IGNORECASE if self.is_keyword else 0
             values = (re.compile(v, flag) for v in values)
 
             for pattern in values:
-                if pattern.search(self.normalized):
+                if pattern.match(self.normalized):
                     return True
             return False
 
