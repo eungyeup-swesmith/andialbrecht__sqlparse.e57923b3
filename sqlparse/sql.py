@@ -528,7 +528,7 @@ class If(TokenList):
 
 class For(TokenList):
     """A 'FOR' loop."""
-    M_OPEN = T.Keyword, ('FOR', 'FOREACH')
+    M_OPEN = T.Keyword, ('FOR',)
     M_CLOSE = T.Keyword, 'END LOOP'
 
 
