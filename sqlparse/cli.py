@@ -165,7 +165,7 @@ def main(args=None):
     parser = create_parser()
     args = parser.parse_args(args)
 
-    if args.filename == '-':  # read from stdin
+    if args.filename == '-':
         wrapper = TextIOWrapper(sys.stdin.buffer, encoding=args.encoding)
         try:
             data = wrapper.read()
@@ -195,7 +195,7 @@ def main(args=None):
     except SQLParseError as e:
         return _error('Invalid options: {}'.format(e))
 
-    s = sqlparse.format(data, **formatter_opts)
+    s = sqlparse.format(data, **formatter_opts).rstrip('\n')
     stream.write(s)
     stream.flush()
     if close_stream:
