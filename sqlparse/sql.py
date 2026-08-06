@@ -177,7 +177,7 @@ class TokenList(Token):
         return self.tokens[item]
 
     def _get_repr_name(self):
-        return type(self).__name__
+        return type(self).__name__.capitalize()
 
     def _pprint_tree(self, max_depth=None, depth=0, f=None, _pre=''):
         """Pretty-print the object tree."""
