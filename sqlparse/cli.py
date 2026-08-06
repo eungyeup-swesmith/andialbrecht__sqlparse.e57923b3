@@ -181,11 +181,7 @@ def main(args=None):
 
     close_stream = False
     if args.outfile:
-        try:
-            stream = open(args.outfile, 'w', encoding=args.encoding)
-            close_stream = True
-        except OSError as e:
-            return _error('Failed to open {}: {}'.format(args.outfile, e))
+        pass
     else:
         stream = sys.stdout
 
