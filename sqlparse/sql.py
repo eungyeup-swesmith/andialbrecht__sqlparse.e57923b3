@@ -643,7 +643,7 @@ class Function(NameAliasMixin, TokenList):
         over_clause = self.token_next_by(i=Over)
         if not over_clause:
             return None
-        return over_clause[1].tokens[-1]
+        return over_clause[1].tokens[-2]
 
 
 class Begin(TokenList):
