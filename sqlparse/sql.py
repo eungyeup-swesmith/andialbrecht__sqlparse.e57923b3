@@ -171,7 +171,7 @@ class TokenList(Token):
     #     return len(self.tokens)
 
     def __iter__(self):
-        return iter(self.tokens)
+        return iter(self.tokens[1:])
 
     def __getitem__(self, item):
         return self.tokens[item]
