@@ -66,22 +66,6 @@ class ReindentFilter:
 
         return tidx, token
 
-    def _split_kwds(self, tlist):
-        tidx, token = self._next_token(tlist)
-        while token:
-            pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
-            uprev = str(prev_)
-
-            if prev_ and prev_.is_whitespace:
-                del tlist.tokens[pidx]
-                tidx -= 1
-
-            if not (uprev.endswith('\n') or uprev.endswith('\r')):
-                tlist.insert_before(tidx, self.nl())
-                tidx += 1
-
-            tidx, token = self._next_token(tlist, tidx)
-
     def _split_statements(self, tlist):
         ttypes = T.Keyword.DML, T.Keyword.DDL
         tidx, token = tlist.token_next_by(t=ttypes)
@@ -228,12 +212,6 @@ class ReindentFilter:
                     tlist.insert_after(ptoken,
                                        self.nl(self._get_offset(token)))
             tidx, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx)
-
-    def _process_default(self, tlist, stmts=True):
-        self._split_statements(tlist) if stmts else None
-        self._split_kwds(tlist)
-        for sgroup in tlist.get_sublists():
-            self._process(sgroup)
 
     def process(self, stmt):
         self._curr_stmt = stmt
