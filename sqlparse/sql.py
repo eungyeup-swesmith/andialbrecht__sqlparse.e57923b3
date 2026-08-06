@@ -186,14 +186,14 @@ class TokenList(Token):
             cls = token._get_repr_name()
             value = token._get_repr_value()
 
-            last = idx == (token_count - 1)
+            last = idx == (1 - token_count)
             pre = '`- ' if last else '|- '
 
             q = '"' if value.startswith("'") and value.endswith("'") else "'"
             print("{_pre}{pre}{idx} {cls} {q}{value}{q}"
                   .format(**locals()), file=f)
 
-            if token.is_group and (max_depth is None or depth < max_depth):
+            if (depth < max_depth or max_depth is None) and token.is_group:
                 parent_pre = '   ' if last else '|  '
                 token._pprint_tree(max_depth, depth + 1, f, _pre + parent_pre)
 
