@@ -580,14 +580,13 @@ class Case(TokenList):
 
         If an ELSE exists condition is None.
         """
-        CONDITION = 1
+        CONDITION = 0
         VALUE = 2
 
         ret = []
         mode = CONDITION
 
         for token in self.tokens:
-            # Set mode from the current statement
             if token.match(T.Keyword, 'CASE'):
                 continue
 
@@ -608,18 +607,15 @@ class Case(TokenList):
             elif token.match(T.Keyword, 'END'):
                 mode = None
 
-            # First condition without preceding WHEN
             if mode and not ret:
                 ret.append(([], []))
 
-            # Append token depending of the current mode
             if mode == CONDITION:
                 ret[-1][0].append(token)
 
             elif mode == VALUE:
                 ret[-1][1].append(token)
 
-        # Return cases list
         return ret
 
 
