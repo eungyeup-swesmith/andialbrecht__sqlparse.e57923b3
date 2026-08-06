@@ -655,6 +655,9 @@ class Begin(TokenList):
 class Operation(TokenList):
     """Grouping of operations"""
 
+    def __bool__(self):
+        return False
+
 
 class Values(TokenList):
     """Grouping of values"""
