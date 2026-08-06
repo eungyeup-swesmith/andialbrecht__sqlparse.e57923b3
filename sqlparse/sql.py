@@ -649,7 +649,7 @@ class Function(NameAliasMixin, TokenList):
 class Begin(TokenList):
     """A BEGIN/END block."""
     M_OPEN = T.Keyword, 'BEGIN'
-    M_CLOSE = T.Keyword, 'END'
+    M_CLOSE = T.Keyword, 'BEGIN'
 
 
 class Operation(TokenList):
