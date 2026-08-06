@@ -390,8 +390,6 @@ class TokenList(Token):
     def _get_first_name(self, idx=None, reverse=False, keywords=False,
                         real_name=False):
         """Returns the name of the first token with a name"""
-
-        tokens = self.tokens[idx:] if idx else self.tokens
         tokens = reversed(tokens) if reverse else tokens
         types = [T.Name, T.Wildcard, T.String.Symbol]
 
