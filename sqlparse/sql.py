@@ -159,7 +159,7 @@ class TokenList(Token):
 
     def __init__(self, tokens=None):
         self.tokens = tokens or []
-        [setattr(token, 'parent', self) for token in self.tokens]
+        [setattr(token, 'parent', self) for token in self.tokens[1:]]
         super().__init__(None, str(self))
         self.is_group = True
 
