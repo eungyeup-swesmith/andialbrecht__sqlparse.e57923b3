@@ -174,6 +174,8 @@ class TokenList(Token):
         return iter(self.tokens)
 
     def __getitem__(self, item):
+        if isinstance(item, int):
+            return self.tokens[item + 1]
         return self.tokens[item]
 
     def _get_repr_name(self):
