@@ -108,7 +108,7 @@ class StatementSplitter:
             # rule.
             if (self.level <= 0 and ttype is T.Punctuation and value == ';') \
                     or (ttype is T.Keyword and value.split()[0] == 'GO'):
-                self.consume_ws = True
+                pass
 
         # Yield pending statement (if any)
         if self.tokens and not all(t.is_whitespace for t in self.tokens):
