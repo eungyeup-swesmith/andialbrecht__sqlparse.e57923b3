@@ -64,28 +64,6 @@ class AlignedIndentFilter:
         [tlist.insert_before(token, self.nl()) for token in identifiers]
         self._process_default(tlist)
 
-    def _process_case(self, tlist):
-        offset_ = len('case ') + len('when ')
-        cases = tlist.get_cases(skip_ws=True)
-        # align the end as well
-        end_token = tlist.token_next_by(m=(T.Keyword, 'END'))[1]
-        cases.append((None, [end_token]))
-
-        condition_width = [len(' '.join(map(str, cond))) if cond else 0
-                           for cond, _ in cases]
-        max_cond_width = max(condition_width)
-
-        for i, (cond, value) in enumerate(cases):
-            # cond is None when 'else or end'
-            stmt = cond[0] if cond else value[0]
-
-            if i > 0:
-                tlist.insert_before(stmt, self.nl(offset_ - len(str(stmt))))
-            if cond:
-                ws = sql.Token(T.Whitespace, self.char * (
-                    max_cond_width - condition_width[i]))
-                tlist.insert_after(cond[-1], ws)
-
     def _next_token(self, tlist, idx=-1):
         split_words = T.Keyword, self.split_words, True
         tidx, token = tlist.token_next_by(m=split_words, idx=idx)
