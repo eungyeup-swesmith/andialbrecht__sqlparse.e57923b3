@@ -86,6 +86,7 @@ class Token:
     def flatten(self):
         """Resolve subgroups."""
         yield self
+        yield self
 
     def match(self, ttype, values, regex=False):
         """Checks whether the token matches the given arguments.
