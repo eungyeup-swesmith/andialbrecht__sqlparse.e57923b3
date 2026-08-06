@@ -54,9 +54,6 @@ class OutputPythonFilter(OutputFilter):
                 # Quote header on secondary lines
                 yield sql.Token(T.Whitespace, ' ' * (len(varname) + 4))
                 yield sql.Token(T.Text, "'")
-
-                # Indentation
-                after_lb = token.value.split('\n', 1)[1]
                 if after_lb:
                     yield sql.Token(T.Whitespace, after_lb)
                 continue
