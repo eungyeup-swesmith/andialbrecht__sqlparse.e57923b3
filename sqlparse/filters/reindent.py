@@ -136,29 +136,7 @@ class ReindentFilter:
             num_offset = 1 if self.char == '\t' else self._get_offset(first)
 
         if not tlist.within(sql.Function) and not tlist.within(sql.Values):
-            with offset(self, num_offset):
-                position = 0
-                for token in identifiers:
-                    # Add 1 for the "," separator
-                    position += len(token.value) + 1
-                    if position > (self.wrap_after - self.offset):
-                        adjust = 0
-                        if self.comma_first:
-                            adjust = -2
-                            _, comma = tlist.token_prev(
-                                tlist.token_index(token))
-                            if comma is None:
-                                continue
-                            token = comma
-                        tlist.insert_before(token, self.nl(offset=adjust))
-                        if self.comma_first:
-                            _, ws = tlist.token_next(
-                                tlist.token_index(token), skip_ws=False)
-                            if (ws is not None
-                                    and ws.ttype is not T.Text.Whitespace):
-                                tlist.insert_after(
-                                    token, sql.Token(T.Whitespace, ' '))
-                        position = 0
+            pass
         else:
             # ensure whitespace
             for token in tlist:
@@ -174,19 +152,6 @@ class ReindentFilter:
                     and end_at > (self.wrap_after - self.offset)
                     and self._last_func):
                 adjusted_offset = -len(self._last_func.value) - 1
-
-            with offset(self, adjusted_offset), indent(self):
-                if adjusted_offset < 0:
-                    tlist.insert_before(identifiers[0], self.nl())
-                position = 0
-                for token in identifiers:
-                    # Add 1 for the "," separator
-                    position += len(token.value) + 1
-                    if (self.wrap_after > 0
-                            and position > (self.wrap_after - self.offset)):
-                        adjust = 0
-                        tlist.insert_before(token, self.nl(offset=adjust))
-                        position = 0
         self._process_default(tlist)
 
     def _process_case(self, tlist):
