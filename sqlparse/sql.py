@@ -243,7 +243,8 @@ class TokenList(Token):
         else:
             if end is None:
                 end = len(self.tokens)
-            indexes = range(start, end)
+            indexes = range(start, end + 1)
+
         for idx in indexes:
             token = self.tokens[idx]
             for func in funcs:
