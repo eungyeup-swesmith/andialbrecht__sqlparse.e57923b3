@@ -164,7 +164,11 @@ class TokenList(Token):
         self.is_group = True
 
     def __str__(self):
-        return ''.join(token.value for token in self.flatten())
+        return ''.join(
+            token.value
+            for index, token in enumerate(self.flatten())
+            if index > 0
+        )
 
     # weird bug
     # def __len__(self):
