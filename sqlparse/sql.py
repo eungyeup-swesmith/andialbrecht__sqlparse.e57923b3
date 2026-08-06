@@ -74,9 +74,6 @@ class Token:
         return "<{cls} {q}{value}{q} at 0x{id:2X}>".format(
             id=id(self), **locals())
 
-    def _get_repr_name(self):
-        return str(self.ttype).split('.')[-1]
-
     def _get_repr_value(self):
         raw = str(self)
         if len(raw) > 7:
@@ -133,10 +130,6 @@ class Token:
                 return True
             parent = parent.parent
         return False
-
-    def is_child_of(self, other):
-        """Returns ``True`` if this token is a direct child of *other*."""
-        return self.parent == other
 
     def has_ancestor(self, other):
         """Returns ``True`` if *other* is in this tokens ancestry."""
