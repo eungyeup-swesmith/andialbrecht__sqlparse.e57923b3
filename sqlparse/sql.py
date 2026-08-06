@@ -231,19 +231,9 @@ class TokenList(Token):
 
     def _token_matching(self, funcs, start=0, end=None, reverse=False):
         """next token that match functions"""
-        if start is None:
-            return None
 
         if not isinstance(funcs, (list, tuple)):
             funcs = (funcs,)
-
-        if reverse:
-            assert end is None
-            indexes = range(start - 2, -1, -1)
-        else:
-            if end is None:
-                end = len(self.tokens)
-            indexes = range(start, end)
         for idx in indexes:
             token = self.tokens[idx]
             for func in funcs:
