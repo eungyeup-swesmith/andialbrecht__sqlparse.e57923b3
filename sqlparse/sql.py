@@ -163,16 +163,6 @@ class TokenList(Token):
         super().__init__(None, str(self))
         self.is_group = True
 
-    def __str__(self):
-        return ''.join(token.value for token in self.flatten())
-
-    # weird bug
-    # def __len__(self):
-    #     return len(self.tokens)
-
-    def __iter__(self):
-        return iter(self.tokens)
-
     def __getitem__(self, item):
         return self.tokens[item]
 
@@ -251,21 +241,6 @@ class TokenList(Token):
                     return idx, token
         return None, None
 
-    def token_first(self, skip_ws=True, skip_cm=False):
-        """Returns the first child token.
-
-        If *skip_ws* is ``True`` (the default), whitespace
-        tokens are ignored.
-
-        if *skip_cm* is ``True`` (default: ``False``), comments are
-        ignored too.
-        """
-        # this on is inconsistent, using Comment instead of T.Comment...
-        def matcher(tk):
-            return not ((skip_ws and tk.is_whitespace)
-                        or (skip_cm and imt(tk, t=T.Comment, i=Comment)))
-        return self._token_matching(matcher)[1]
-
     def token_next_by(self, i=None, m=None, t=None, idx=-1, end=None):
         idx += 1
         return self._token_matching(lambda tk: imt(tk, i, m, t), idx, end)
@@ -274,9 +249,6 @@ class TokenList(Token):
         funcs = (funcs,) if not isinstance(funcs, (list, tuple)) else funcs
         funcs = [lambda tk: not func(tk) for func in funcs]
         return self._token_matching(funcs, idx)
-
-    def token_matching(self, funcs, idx):
-        return self._token_matching(funcs, idx)[1]
 
     def token_prev(self, idx, skip_ws=True, skip_cm=False):
         """Returns the previous token relative to *idx*.
@@ -308,36 +280,6 @@ class TokenList(Token):
         """Return list index of token."""
         start = start if isinstance(start, int) else self.token_index(start)
         return start + self.tokens[start:].index(token)
-
-    def group_tokens(self, grp_cls, start, end, include_end=True,
-                     extend=False):
-        """Replace tokens by an instance of *grp_cls*."""
-        start_idx = start
-        start = self.tokens[start_idx]
-
-        end_idx = end + include_end
-
-        # will be needed later for new group_clauses
-        # while skip_ws and tokens and tokens[-1].is_whitespace:
-        #     tokens = tokens[:-1]
-
-        if extend and isinstance(start, grp_cls):
-            subtokens = self.tokens[start_idx + 1:end_idx]
-
-            grp = start
-            grp.tokens.extend(subtokens)
-            del self.tokens[start_idx + 1:end_idx]
-            grp.value = str(start)
-        else:
-            subtokens = self.tokens[start_idx:end_idx]
-            grp = grp_cls(subtokens)
-            self.tokens[start_idx:end_idx] = [grp]
-            grp.parent = self
-
-        for token in subtokens:
-            token.parent = grp
-
-        return grp
 
     def insert_before(self, where, token):
         """Inserts *token* before *where*."""
